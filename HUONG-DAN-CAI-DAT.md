@@ -105,7 +105,7 @@ Quy tắc khi sửa: giá viết liền, không dấu chấm (`65000`, không vi
 Tìm tên món, sửa số sau `price:`.
 
 ```js
-{ id: 'bi-do', ... name: 'Bí đỏ – hạt kê – hạt điều', ... price: 65000, bottles: 1, ... },
+{ id: 'bi-do', ... name: 'Bí đỏ – hạt điều – đậu phộng', ... price: 65000, bottles: 1, ... },
 ```
 
 Giá theo bậc nằm ở `tier`:

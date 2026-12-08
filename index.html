@@ -167,7 +167,7 @@ button[disabled]{cursor:not-allowed}
 .schedule__lead{display:none}
 .cutoff{display:flex;align-items:center;gap:6px;font:500 var(--fs-small)/1.25 var(--font-body);color:var(--color-sua)}
 .cutoff svg{flex:none;align-self:center}
-.schedule__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.schedule__grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
 .cook{background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:12px;display:flex;flex-direction:column;gap:6px;min-height:132px}
 .cook__tag{height:20px;align-self:flex-start}
 .cook__day{font:800 18px/1.1 var(--font-heading)}
@@ -543,7 +543,7 @@ button[disabled]{cursor:not-allowed}
   .nuts__head h2{font-size:40px;line-height:1.15}
   .nuts__head .kicker{font-size:12px}
   .nuts__sub{font-size:15px}
-  .nuts{padding-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+  .nuts{padding-top:32px;display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:24px;align-items:start}
   .nut:nth-child(even){padding-top:48px}
   .nut .nut__row,.nut:nth-child(even) .nut__row{flex-direction:column;align-items:stretch}
   .nut__img{width:100%;height:300px}
@@ -863,12 +863,12 @@ const CONFIG = {
      img : tên file ảnh trong thư mục img/ */
   PRODUCTS: [
     // Nhóm A · Sữa hạt
-    { id: 'hanh-nhan', type: 'nut', rule: 'cookday', cookDay: 1, name: 'Hạnh nhân – yến mạch – hạt sen',
-      desc: 'Bùi béo hạnh nhân, sánh mịn yến mạch, thơm dịu hạt sen.', unit: 'Chai 500ml', price: 65000, bottles: 1, img: 'sua-hanh-nhan.png' },
+    { id: 'hanh-nhan', type: 'nut', rule: 'cookday', cookDay: 1, name: 'Hạnh nhân – gạo rang',
+      desc: 'Bùi béo hạnh nhân, thơm mộc mạc gạo rang.', unit: 'Chai 500ml', price: 65000, bottles: 1, img: 'sua-hanh-nhan.png' },
     { id: 'gao-rang', type: 'nut', rule: 'cookday', cookDay: 3, name: 'Gạo rang – đậu phộng – mè đen',
       desc: 'Béo bùi đậm đà, thơm mộc mạc gạo rang.', unit: 'Chai 500ml', price: 65000, bottles: 1, img: 'sua-gao-rang.png' },
-    { id: 'bi-do', type: 'nut', rule: 'cookday', cookDay: 5, name: 'Bí đỏ – hạt kê – hạt điều',
-      desc: 'Ngọt thanh bí đỏ, béo mượt như kem hạt điều, thơm bùi hạt kê.', unit: 'Chai 500ml', price: 65000, bottles: 1, img: 'sua-bi-do.png' },
+    { id: 'bi-do', type: 'nut', rule: 'cookday', cookDay: 5, name: 'Bí đỏ – hạt điều – đậu phộng',
+      desc: 'Ngọt thanh bí đỏ, béo mượt như kem hạt điều, thơm bùi đậu phộng.', unit: 'Chai 500ml', price: 65000, bottles: 1, img: 'sua-bi-do.png' },
     { id: 'goi-tuan', type: 'pack', name: 'Gói cả tuần', desc: '3 vị, mỗi vị giao đúng ngày nấu',
       items: ['hanh-nhan', 'gao-rang', 'bi-do'], price: 185000, listPrice: 195000, tag: 'Tiết kiệm 10k', bottles: 1, img: 'chai-pet-tay.png' },
 
@@ -931,6 +931,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
 const moneyK = n => (n % 1000 === 0 ? n / 1000 : (n / 1000).toFixed(1).replace('.', ',')) + 'k';
+const countWord = n => ['Không', 'Một', 'Hai', 'Ba', 'Bốn', 'Năm'][n] || String(n);
 const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 const prod = id => CONFIG.PRODUCTS.find(p => p.id === id);
 const byType = type => CONFIG.PRODUCTS.filter(p => p.type === type);
@@ -1190,13 +1191,13 @@ function renderSua() {
         <p class="schedule__lead">Mỗi vị nấu một ngày cố định, giao chiều ${CONFIG.DELIVERY_WINDOW}.</p>
         <div class="cutoff">${ICON_CLOCK(16, 1.8)}Đặt trước ${cutoffLabel()} sáng</div>
       </div>
-      <div class="schedule__grid">${schedule}</div>
+      <div class="schedule__grid" style="--n:${nuts.length}">${schedule}</div>
     </section>
     <section class="sec nuts__head">
-      <div><div class="kicker kicker--sm">Sữa hạt nấu tươi mỗi tuần</div><h2>Ba vị, ba ngày nấu</h2></div>
+      <div><div class="kicker kicker--sm">Sữa hạt nấu tươi mỗi tuần</div><h2>${countWord(nuts.length)} vị, ${lower(countWord(nuts.length))} ngày nấu</h2></div>
       <div class="nuts__sub">${first ? `${esc(first.unit)} · ${money(first.price)} · ` : ''}bảo quản tủ lạnh 3 ngày</div>
     </section>
-    <div class="nuts">${nutCards}</div>
+    <div class="nuts" style="--n:${nuts.length}">${nutCards}</div>
     <div class="duo${dailyCards ? '' : ' duo--single'}">${packCards}${dailyCards}</div>
     <section class="sec why">
       <h2>Vì sao nấu tươi</h2>
