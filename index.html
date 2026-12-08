@@ -45,6 +45,9 @@
   --color-dau:#A8322A;
   --color-dau-deep:#86251F;
   --color-dau-tint:#F1D9D2;
+  --color-gung:#7E5410;
+  --color-gung-deep:#5F3F0C;
+  --color-gung-tint:#F3E2BF;
   --overlay:rgba(30,47,58,.5);
 
   /* Chữ */
@@ -99,10 +102,12 @@ button[disabled]{cursor:not-allowed}
 .kicker{font:700 var(--fs-meta)/1.3 var(--font-body);letter-spacing:var(--tracking-sign);text-transform:uppercase;color:var(--color-sua)}
 .kicker--sm{font-weight:600;font-size:var(--fs-kicker);line-height:1.25}
 .kicker--dau{color:var(--color-dau)}
+.kicker--gung{color:var(--color-gung)}
 .label{font:600 var(--fs-kicker)/1.25 var(--font-body);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--color-ink-3)}
 .tag{display:inline-block;align-self:flex-start;font:600 var(--fs-kicker)/1.25 var(--font-body);padding:6px 10px;border-radius:var(--radius-xs)}
 .tag--sua{background:var(--color-sua-tint);color:var(--color-sua)}
 .tag--dau{background:var(--color-dau-tint);color:var(--color-dau)}
+.tag--gung{background:var(--color-gung-tint);color:var(--color-gung)}
 .tag--caps{font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--radius-sm);border:0;font:600 15px/1.25 var(--font-body);text-decoration:none;transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .btn--ink{background:var(--color-ink);color:var(--color-surface)}
@@ -118,6 +123,8 @@ button[disabled]{cursor:not-allowed}
 .btn--outline:hover{background:var(--color-surface)}
 .btn--outline-sua{background:transparent;border:1.5px solid var(--color-sua);color:var(--color-sua)}
 .btn--outline-sua:hover{background:var(--color-sua-tint)}
+.btn--outline-gung{background:transparent;border:1.5px solid var(--color-gung);color:var(--color-gung)}
+.btn--outline-gung:hover{background:var(--color-gung-tint)}
 .btn--outline-dau{background:transparent;border:1.5px solid var(--color-dau);color:var(--color-dau)}
 .btn--outline-dau:hover{background:var(--color-dau-tint)}
 .btn--sm{min-height:var(--tap-min);padding:0 16px;font-size:14px}
@@ -151,12 +158,13 @@ button[disabled]{cursor:not-allowed}
 .stamp{position:absolute;right:-28px;bottom:28px;width:84px;height:84px;border-radius:var(--radius-round);background:var(--color-dau);color:var(--color-surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:rotate(-10deg);box-shadow:0 0 0 3px var(--color-paper),0 0 0 4px var(--color-dau)}
 .stamp__hand{font:700 18px/1 var(--font-hand)}
 .stamp__text{font:700 8px/1.2 var(--font-body);letter-spacing:.12em;text-align:center}
-.tabs{padding:0 var(--page-x);display:grid;grid-template-columns:1fr 1fr;gap:8px;scroll-margin-top:12px}
+.tabs{padding:0 var(--page-x);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;scroll-margin-top:12px}
 .tabs.is-top{padding-top:8px}
 .tab{min-height:56px;padding:0 4px;border-radius:var(--radius-sm);border:1px solid var(--color-line);background:var(--color-surface);color:var(--color-ink);font:600 15px/1.2 var(--font-body);transition:background var(--dur) var(--ease)}
 .tab[aria-selected="true"]{border-color:transparent;color:var(--color-surface)}
 .tab--sua[aria-selected="true"]{background:var(--color-sua)}
 .tab--dau[aria-selected="true"]{background:var(--color-dau)}
+.tab--gung[aria-selected="true"]{background:var(--color-gung)}
 
 /* ===== Tab Sữa nấu tươi ===== */
 .sec{padding:48px var(--page-x) 0;display:flex;flex-direction:column;gap:16px}
@@ -236,7 +244,12 @@ button[disabled]{cursor:not-allowed}
 .cb-intro h2{line-height:1.15}
 .cb-intro__img{width:96px;height:96px;border-radius:var(--radius-round);object-fit:cover;flex:none;background:var(--color-white)}
 .cb-intro p{font:400 var(--fs-body-sm)/1.65 var(--font-body);color:var(--color-ink-2)}
+.gs-intro{padding-top:16px;gap:14px}
+.gs-intro p{font:400 var(--fs-body-sm)/1.65 var(--font-body);color:var(--color-ink-2)}
+.gs .why__n{color:var(--color-gung)}
+.gs .why__note{font:400 var(--fs-small)/1.6 var(--font-body);color:var(--color-ink-2)}
 .notice{display:flex;align-items:center;gap:8px;background:var(--color-dau-tint);color:var(--color-dau);border-radius:var(--radius-sm);padding:12px 14px;font:600 var(--fs-small)/1.4 var(--font-body)}
+.notice--gung{background:var(--color-gung-tint);color:var(--color-gung)}
 .notice svg{flex:none}
 .menu{padding:32px 0 0;display:flex;flex-direction:column}
 .menu__row{display:flex;gap:12px;align-items:flex-start;padding:14px var(--page-x)}
@@ -329,6 +342,7 @@ button[disabled]{cursor:not-allowed}
 .sheet.is-open{transform:translateY(0)}
 .sheet.is-dragging{transition:none}
 .sheet[data-accent="dau"]{--accent:var(--color-dau);--accent-deep:var(--color-dau-deep);--accent-tint:var(--color-dau-tint)}
+.sheet[data-accent="gung"]{--accent:var(--color-gung);--accent-deep:var(--color-gung-deep);--accent-tint:var(--color-gung-tint)}
 .sheet__grab{display:flex;justify-content:center;padding:10px 0 2px;touch-action:none}
 .sheet__grab span{width:40px;height:4px;border-radius:var(--radius-round);background:var(--color-line)}
 .sheet__head{display:flex;gap:14px;align-items:flex-start;padding:8px var(--page-x) 0}
@@ -581,6 +595,8 @@ button[disabled]{cursor:not-allowed}
   .why__item{flex-direction:column;gap:10px}
   .why__n{font-size:32px;width:auto}
   .why__t{line-height:1.4}
+  .gs .why__list{grid-template-columns:repeat(3,1fr);gap:32px}
+  .gs .why__note{grid-column:2;max-width:640px;margin-top:-24px}
   .ticker{margin-top:80px}
   .faq{padding-bottom:96px}
   .faq__q{min-height:64px;padding:16px 0;gap:16px;font-size:17px}
@@ -618,6 +634,7 @@ button[disabled]{cursor:not-allowed}
       <nav class="topbar__nav" aria-label="Điều hướng">
         <a href="#sua" data-action="tab" data-tab="sua">Sữa nấu tươi</a>
         <a href="#coldbrew" data-action="tab" data-tab="coldbrew">Cold brew &amp; cốt dâu</a>
+        <a href="#ginger" data-action="tab" data-tab="ginger">Ginger shot</a>
         <a href="#hoi-dap" data-action="scroll" data-target="hoi-dap">Hỏi đáp</a>
       </nav>
       <button class="cartbtn" type="button" data-action="open-cart" aria-label="Mở giỏ hàng">
@@ -646,11 +663,13 @@ button[disabled]{cursor:not-allowed}
   <div class="tabs" id="tabs" role="tablist" aria-label="Nhóm sản phẩm">
     <button class="tab tab--sua" type="button" role="tab" id="tabbtn-sua" aria-controls="tab-sua" aria-selected="true" data-action="tab" data-tab="sua">Sữa nấu tươi</button>
     <button class="tab tab--dau" type="button" role="tab" id="tabbtn-coldbrew" aria-controls="tab-coldbrew" aria-selected="false" data-action="tab" data-tab="coldbrew">Cold brew &amp; cốt dâu</button>
+    <button class="tab tab--gung" type="button" role="tab" id="tabbtn-ginger" aria-controls="tab-ginger" aria-selected="false" data-action="tab" data-tab="ginger">Ginger shot</button>
   </div>
 
   <main>
     <div id="tab-sua" role="tabpanel" aria-labelledby="tabbtn-sua"></div>
     <div id="tab-coldbrew" class="narrow" role="tabpanel" aria-labelledby="tabbtn-coldbrew" hidden></div>
+    <div id="tab-ginger" class="gs" role="tabpanel" aria-labelledby="tabbtn-ginger" hidden></div>
   </main>
 
   <div class="ticker" aria-hidden="true"><span>Nấu theo đơn ·</span><span>Giao chiều nội thành ·</span><span>Nhà làm Đà Lạt ·</span><span>Nấu theo đơn ·</span><span>Giao chiều nội thành ·</span><span>Nhà làm Đà Lạt ·</span><span>Nấu theo đơn ·</span><span>Giao chiều nội thành ·</span><span>Nhà làm Đà Lạt ·</span><span>Nấu theo đơn ·</span><span>Giao chiều nội thành ·</span><span>Nhà làm Đà Lạt ·</span></div>
@@ -692,7 +711,7 @@ button[disabled]{cursor:not-allowed}
     <div class="empty__art"><svg width="52" height="60" viewBox="0 0 52 60" fill="none" stroke="#3D5A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4h14v8l6 8v32a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V20l6-8z"></path><path d="M19 12h14"></path><path d="M13 32c6-3 12 3 26 0" stroke-dasharray="3 4"></path></svg></div>
     <div class="kicker kicker--dau">chưa có chai nào</div>
     <div class="empty__title">Giỏ hàng đang trống</div>
-    <div class="empty__text">Chọn một chai sữa hạt hay một combo cold brew rồi quay lại đây nhé.</div>
+    <div class="empty__text">Chọn sữa hạt, cold brew hay ginger shot rồi quay lại đây nhé.</div>
     <button class="btn btn--outline" type="button" data-action="go-home">Quay lại menu</button>
   </div>
   <div id="cart-full">
@@ -853,6 +872,8 @@ const CONFIG = {
 
   /* Sản phẩm.
      type : 'nut' (sữa hạt) | 'pack' (gói tuần) | 'daily' (món mỗi ngày) | 'coldbrew' | 'syrup' (cốt dâu)
+            | 'ginger' (ginger shot lẻ) | 'gingerset' (set ginger shot)
+     freeship : true = có món này trong ngày giao là ngày đó freeship, không cần đủ số chai
      rule : 'cookday' = chỉ giao đúng ngày nấu, chốt 10h sáng ngày nấu
             'sameday' = giao mọi ngày, chốt 10h sáng cùng ngày
             'nextday' = giao mọi ngày, đặt trước 1 ngày
@@ -871,6 +892,18 @@ const CONFIG = {
       desc: 'Ngọt thanh bí đỏ, béo mượt như kem hạt điều, thơm bùi đậu phộng.', unit: 'Chai 500ml', price: 65000, bottles: 1, img: 'sua-bi-do.png' },
     { id: 'goi-tuan', type: 'pack', name: 'Gói cả tuần', desc: '3 vị, mỗi vị giao đúng ngày nấu',
       items: ['hanh-nhan', 'gao-rang', 'bi-do'], price: 185000, listPrice: 195000, tag: 'Tiết kiệm 10k', bottles: 1, img: 'chai-pet-tay.png' },
+
+    // Nhóm D · Ginger shot (ép lạnh buổi sáng, đặt trước giờ chốt là giao chiều cùng ngày)
+    { id: 'gs-do', type: 'ginger', rule: 'sameday', name: 'Ginger shot Đỏ', label: 'Ngọt dịu',
+      desc: 'Gừng, nghệ, cà rốt, củ dền, cam. Ngọt dịu, đậm đà.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-do.jpg' },
+    { id: 'gs-vang', type: 'ginger', rule: 'sameday', name: 'Ginger shot Vàng', label: 'Hợp người mới uống',
+      desc: 'Gừng, dứa, chanh, bạc hà, cam, tiêu. Chua ngọt, dễ uống.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-vang.jpg' },
+    { id: 'gs-xanh', type: 'ginger', rule: 'sameday', name: 'Ginger shot Xanh', label: 'Ít ngọt',
+      desc: 'Gừng, cần tây, dưa leo, táo, nghệ. Thanh mát, ít ngọt.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-xanh.jpg' },
+    { id: 'gs-set-3', type: 'gingerset', rule: 'sameday', name: 'Set 3 vị', kicker: 'thử đủ vị', desc: 'Mỗi vị 1 chai: Đỏ, Vàng, Xanh',
+      items: [['gs-do', 1], ['gs-vang', 1], ['gs-xanh', 1]], unit: '3 chai 30ml', price: 59000, listPrice: 66000, bottles: 3, img: 'gs-bo-3.jpg' },
+    { id: 'gs-set-6', type: 'gingerset', rule: 'sameday', name: 'Set 6 chai', kicker: 'uống cả tuần', desc: 'Mỗi vị 2 chai, kèm freeship nội thành',
+      items: [['gs-do', 2], ['gs-vang', 2], ['gs-xanh', 2]], unit: '6 chai 30ml', price: 109000, listPrice: 132000, bottles: 6, freeship: true, img: 'gs-bo-3.jpg' },
 
     // Nhóm C · Cold brew & combo
     { id: 'chai-lac-dau', type: 'coldbrew', rule: 'nextday', name: 'Chai lắc dâu 330ml',
@@ -900,17 +933,22 @@ const CONFIG = {
 };
 
 /* ===================== Nội dung tĩnh ===================== */
+const GINGER_TIPS = [
+  'Lắc đều trước khi uống, vì gừng và nghệ hay lắng xuống đáy chai.',
+  'Uống một shot vào buổi sáng. Dạ dày nhạy cảm thì uống sau bữa ăn nhẹ.',
+  'Cất ngăn mát, ngon nhất trong 3–4 ngày kể từ lúc ép.',
+];
 const FREESHIP_TEXT = `Freeship từ ${CONFIG.FREESHIP_MIN_BOTTLES} chai cùng ngày giao`;
 const WHY = ['Ngâm hạt qua đêm', 'Rửa sạch', 'Nấu và đun sôi lại trước khi đóng chai', 'Nấu theo đơn', 'Không chất bảo quản'];
 const packShipText = p => `Giao ${p.items.length} ngày, tặng ship 1 ngày, ${p.items.length - 1} ngày còn lại tính ship theo khu vực`;
 const FAQ = [
-  { q: 'Bảo quản từng loại thế nào?', a: 'Sữa hạt: tủ lạnh, dùng trong 3 ngày. Cold brew: giữ ngăn mát. Cốt dâu: ngăn mát, dùng trong 2 tuần.' },
+  { q: 'Bảo quản từng loại thế nào?', a: 'Sữa hạt: tủ lạnh, dùng trong 3 ngày. Cold brew: giữ ngăn mát. Cốt dâu: ngăn mát, dùng trong 2 tuần. Ginger shot: ngăn mát, ngon nhất trong 3–4 ngày kể từ lúc ép.' },
   { q: 'Sữa bị lắng có sao không?', a: 'Sữa lắng là tự nhiên. Lắc đều trước khi uống.' },
   { q: 'Bé mấy tuổi uống được sữa hạt?', a: 'Bé từ 2 tuổi uống được sữa hạt với lượng nhỏ. Bé dưới 2 tuổi chưa nên uống, và sữa hạt không thay sữa mẹ hay sữa công thức.' },
   { q: 'Trẻ em uống cold brew được không?', a: 'Cold brew có caffeine, không dành cho trẻ em.' },
-  { q: 'Sao hàng giao bằng chai nhựa?', a: 'Hàng giao bằng chai nhựa PET để tiện vận chuyển.' },
+  { q: 'Sao hàng giao bằng chai nhựa?', a: 'Sữa hạt, cold brew và cốt dâu giao bằng chai nhựa PET để tiện vận chuyển. Ginger shot đựng chai thủy tinh 30ml.' },
   { q: 'Phí ship tính thế nào?', get a() { return CONFIG.SHIP_ZONES.map(z => `${z.name}: ${z.fee == null ? 'shop báo riêng' : money(z.fee)}`).join('. ') + `. Khoảng cách tính từ ${CONFIG.SHIP_FROM}, mỗi ngày giao tính ship 1 lần. Gói cả tuần được tặng ship 1 ngày.`; } },
-  { q: 'Khi nào được freeship?', a: FREESHIP_TEXT + '.' },
+  { q: 'Khi nào được freeship?', a: FREESHIP_TEXT + '. Set 6 chai ginger shot được freeship luôn.' },
 ];
 const STEPS = [
   { icon: '●', tag: '30ml', t: 'Cốt dâu và đá', d: 'Cho 30ml cốt dâu vào ly, thêm đá.' },
@@ -1030,7 +1068,7 @@ const mokaFee = (p, beanId) => (beanId === 'moka' && p.moka ? CONFIG.MOKA_FEE[p.
 /* ===================== Trạng thái ===================== */
 const state = {
   view: 'home',            // home | cart | thanks | error
-  tab: 'sua',              // sua | coldbrew
+  tab: 'sua',              // sua | coldbrew | ginger
   cart: [],                // { id, productId, bean, date, qty } hoặc gói tuần { id, productId, pack:[{id, iso}], date, qty }
   sheet: null,             // { productId, bean, date, qty, option }
   payment: null,           // id trong CONFIG.PAYMENT_METHODS
@@ -1069,7 +1107,7 @@ function cartLines() {
     if (fee) meta += ` · Moka +${moneyK(fee)}`;
     lines.push({
       entryId: e.id, date: e.date, name: p.name + (b ? ` · hạt ${b.name}` : ''), img: p.img, qty: e.qty, bottles: p.bottles * e.qty,
-      total: goods + fee * e.qty, saved: p.price * e.qty - goods, meta, valid: stillOrderable(p, e.date),
+      total: goods + fee * e.qty, saved: p.price * e.qty - goods, meta, valid: stillOrderable(p, e.date), freeship: !!p.freeship,
     });
   });
   return lines;
@@ -1080,13 +1118,13 @@ function cartGroups() {
   const groups = Object.keys(map).sort().map(date => {
     const lines = map[date];
     const bottles = lines.reduce((s, l) => s + l.bottles, 0);
-    const free = bottles >= CONFIG.FREESHIP_MIN_BOTTLES;
+    const free = bottles >= CONFIG.FREESHIP_MIN_BOTTLES || lines.some(l => l.freeship);
     return {
       date, lines, bottles,
       total: lines.reduce((s, l) => s + l.total, 0),
       free,
       ship: free ? 0 : zone && zone.fee != null ? zone.fee : null,   // null = chưa biết (chưa chọn khu vực hoặc shop báo riêng)
-      need: Math.max(0, CONFIG.FREESHIP_MIN_BOTTLES - bottles),
+      need: free ? 0 : Math.max(0, CONFIG.FREESHIP_MIN_BOTTLES - bottles),
       valid: lines.every(l => l.valid),
     };
   });
@@ -1115,6 +1153,7 @@ function renderStatic() {
   renderFaq();
   renderSua();
   renderColdbrew();
+  renderGinger();
 }
 
 function renderFaq() {
@@ -1278,19 +1317,65 @@ function renderColdbrew() {
     </section>`;
 }
 
+function renderGinger() {
+  const shots = byType('ginger'), sets = byType('gingerset');
+  const cards = shots.map((p, i) => `<div class="nut">
+      <div class="nut__row">
+        <div class="nut__img"><img src="${imgSrc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
+        <div class="nut__body">
+          <span class="tag tag--gung">${esc(p.label)}</span>
+          <div class="nut__name">${esc(p.name)}</div>
+          <div class="nut__desc">${esc(p.desc)}</div>
+          <div class="nut__buy">
+            <div class="nut__prices"><div class="nut__price">${money(p.price)}</div></div>
+            <button class="btn btn--outline-gung btn--sm" type="button" data-action="add" data-id="${p.id}" aria-label="Thêm ${esc(p.name)}">Thêm</button>
+          </div>
+        </div>
+      </div>
+      ${i < shots.length - 1 ? `<div class="nut__arrow">${ARROW}</div>` : ''}
+    </div>`).join('');
+  const setCards = sets.map(p => `<div class="pack-wrap"><div class="pack">
+      <div class="pack__top"><div class="pack__kicker">${esc(p.kicker)}</div>${p.listPrice ? `<span class="pack__save">Tiết kiệm ${moneyK(p.listPrice - p.price)}</span>` : ''}</div>
+      <div class="pack__title"><div class="pack__name">${esc(p.name)}</div><div class="pack__lead">${esc(p.desc)}</div></div>
+      <div class="pack__list">${p.items.map(([id, n]) => `<div><b>${n} ×</b><span>${esc(prod(id).name)}</span></div>`).join('')}</div>
+      <div class="pack__buy">
+        <div class="pack__prices">${p.listPrice ? `<div class="pack__old">${money(p.listPrice)}</div>` : ''}<div class="pack__price">${money(p.price)}</div></div>
+        <button class="btn btn--paper" type="button" data-action="add" data-id="${p.id}" aria-label="Thêm ${esc(p.name)}">Thêm set</button>
+      </div>
+    </div></div>`).join('');
+  const first = shots[0];
+  $('#tab-ginger').innerHTML = `
+    <section class="sec nuts__head">
+      <div><div class="kicker kicker--sm kicker--gung">Ép lạnh mỗi sáng · Đà Lạt</div><h2>Ginger shot, ${lower(countWord(shots.length))} vị</h2></div>
+      <div class="nuts__sub">${first ? `${esc(first.unit)} · ${money(first.price)} · ` : ''}ngăn mát 3–4 ngày</div>
+    </section>
+    <section class="sec gs-intro">
+      <p>Gừng sẻ tươi ép lạnh cùng rau củ quả, ép từng mẻ nhỏ mỗi sáng. Không thêm đường, không pha nước, không chất bảo quản.</p>
+      <div class="notice notice--gung">${ICON_CLOCK(18, 1.8)}Đặt trước ${cutoffLabel()} sáng – ép xong giao chiều cùng ngày ${CONFIG.DELIVERY_WINDOW}</div>
+    </section>
+    <div class="nuts" style="--n:${shots.length}">${cards}</div>
+    <div class="duo${sets.length > 1 ? '' : ' duo--single'}">${setCards}</div>
+    <section class="sec why">
+      <h2>Cách uống</h2>
+      <div class="why__list">${GINGER_TIPS.map((t, i) => `<div class="why__item"><span class="why__n">${i + 1}</span><div class="why__t">${esc(t)}</div></div>`).join('')}</div>
+      <p class="why__note">Gừng tươi khá cay. Nếu đang mang thai hoặc dùng thuốc thường xuyên, bạn hỏi ý bác sĩ trước khi uống mỗi ngày nhé.</p>
+    </section>`;
+}
+
 /* ===================== Điều hướng ===================== */
+const TABS = ['sua', 'coldbrew', 'ginger'];
 let shownView = null;
 function renderView() {
   if (shownView !== null && shownView !== state.view) hideToast();   // toast của view cũ không đi theo sang view mới
   shownView = state.view;
   ['home', 'cart', 'thanks', 'error'].forEach(v => { $('#view-' + v).hidden = state.view !== v; });
-  const coldbrew = state.tab === 'coldbrew';
-  $('#tab-sua').hidden = coldbrew;
-  $('#tab-coldbrew').hidden = !coldbrew;
-  $('#hero').hidden = coldbrew;
-  $('#tabs').classList.toggle('is-top', coldbrew);
-  $('#tabbtn-sua').setAttribute('aria-selected', String(!coldbrew));
-  $('#tabbtn-coldbrew').setAttribute('aria-selected', String(coldbrew));
+  TABS.forEach(t => {
+    $('#tab-' + t).hidden = state.tab !== t;
+    $('#tabbtn-' + t).setAttribute('aria-selected', String(state.tab === t));
+  });
+  const home = state.tab === 'sua';
+  $('#hero').hidden = !home;
+  $('#tabs').classList.toggle('is-top', !home);
   renderCartBar();
   if (state.view === 'cart') renderCart();
 }
@@ -1300,7 +1385,7 @@ function setTab(tab, scroll) {
   history.replaceState(null, '', '#' + tab);
   renderView();
   if (scroll) {
-    if (tab === 'coldbrew') window.scrollTo(0, 0);
+    if (tab !== 'sua') window.scrollTo(0, 0);
     else $('#tabs').scrollIntoView({ block: 'start' });
   }
 }
@@ -1316,7 +1401,7 @@ window.addEventListener('popstate', () => {
   closeSheet(true);
   const h = location.hash;
   if (h === '#gio-hang') state.view = 'cart';
-  else { state.view = 'home'; if (h === '#coldbrew' || h === '#sua') state.tab = h.slice(1); }
+  else { state.view = 'home'; if (TABS.includes(h.slice(1))) state.tab = h.slice(1); }
   renderView();
   window.scrollTo(0, 0);
 });
@@ -1375,7 +1460,7 @@ function sheetPrice() {
 }
 function renderSheet() {
   const s = state.sheet, p = prod(s.productId), sheet = $('#sheet');
-  const accent = p.type === 'coldbrew' || p.type === 'syrup' ? 'dau' : 'sua';
+  const accent = p.type === 'coldbrew' || p.type === 'syrup' ? 'dau' : p.type === 'ginger' || p.type === 'gingerset' ? 'gung' : 'sua';
   const oldChips = $('.chips', sheet), scrollLeft = oldChips ? oldChips.scrollLeft : 0;
   sheet.dataset.accent = accent;
   sheet.setAttribute('aria-label', p.name);
@@ -1386,6 +1471,8 @@ function renderSheet() {
   if (p.type === 'nut') sub = `${p.unit} · ${money(p.price)} · nấu ${lower(DOW_LONG[p.cookDay])}`;
   else if (p.type === 'pack') sub = `${p.items.length} chai 500ml · ${money(p.price)} · mỗi vị giao đúng ngày nấu`;
   else if (p.type === 'daily') sub = `${p.unit} · nấu mỗi ngày`;
+  else if (p.type === 'ginger') sub = `${p.unit} · ${money(p.price)} · ép mỗi sáng`;
+  else if (p.type === 'gingerset') sub = `${p.unit} · ${money(p.price)} · ${lower(p.desc)}`;
   else if (p.type === 'syrup') sub = `${money(p.price)} · ${lower(p.yield)} · ngăn mát, dùng trong 2 tuần`;
   else sub = p.desc.split(',')[0] + (p.sheetNote ? ` · ${p.sheetNote}` : '');
   const plain = p.type === 'coldbrew';
@@ -1539,7 +1626,7 @@ function renderCart() {
       </div>`).join('')}
       ${g.valid ? '' : `<div class="slip__warn">${ICON_ALERT}<span>Ngày này đã qua giờ chốt đơn. Bạn xóa món rồi chọn lại ngày giao khác nhé.</span></div>`}
       <div class="meter">
-        <div class="meter__cells" role="img" aria-label="${g.bottles} trên ${CONFIG.FREESHIP_MIN_BOTTLES} chai để freeship">${cells(g.bottles)}</div>
+        <div class="meter__cells" role="img" aria-label="${g.bottles} trên ${CONFIG.FREESHIP_MIN_BOTTLES} chai để freeship">${cells(g.free ? CONFIG.FREESHIP_MIN_BOTTLES : g.bottles)}</div>
         <span class="meter__note">${g.free ? 'Đơn ngày này được freeship' : g.packFree ? 'Ngày này được tặng ship nhờ gói cả tuần' : `Thêm ${g.need} chai nữa để được freeship`}</span>
       </div>
     </div>`).join('');
@@ -1861,7 +1948,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.shee
 /* ===================== Khởi động ===================== */
 (function init() {
   const h = location.hash;
-  if (h === '#coldbrew') state.tab = 'coldbrew';
+  if (TABS.includes(h.slice(1))) state.tab = h.slice(1);
   if (h === '#gio-hang') state.view = 'cart';
   applyPromo();
   renderStatic();

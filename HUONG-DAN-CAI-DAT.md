@@ -152,6 +152,7 @@ FREESHIP_MIN_BOTTLES: 7,   // từ 7 chai cùng ngày giao thì freeship
 
 Đổi thành `6` nếu muốn từ 6 chai. Dòng thông báo đầu trang, câu hỏi đáp và thước đo trong giỏ tự đổi theo.
 Số chai mỗi món đóng góp nằm ở `bottles:` của món đó (combo đang là `2`).
+Một món ghi `freeship: true` thì cả ngày giao đó được freeship dù chưa đủ số chai (đang dùng cho Set 6 chai ginger shot). Bỏ dòng đó đi nếu không muốn tặng ship nữa.
 
 ### Đổi phí ship theo khu vực
 
@@ -214,10 +215,14 @@ Copy nguyên một dòng món cùng nhóm, dán xuống ngay dưới, rồi sử
   price: 55000, bottles: 1, img: 'cot-dau-hu.png' },
 ```
 
-- `type` quyết định món hiện ở đâu: `nut` (sữa hạt), `daily` (món mỗi ngày), `coldbrew` (menu cold brew), `syrup` (cốt dâu).
+- `type` quyết định món hiện ở đâu: `nut` (sữa hạt), `daily` (món mỗi ngày), `coldbrew` (menu cold brew), `syrup` (cốt dâu), `ginger` (ginger shot lẻ), `gingerset` (set ginger shot, kèm `items:` liệt kê từng vị và số chai).
 - `rule` quyết định ngày giao: `cookday` (chỉ ngày nấu), `sameday` (đặt trước 10h, giao trong ngày), `nextday` (đặt trước 1 ngày).
 - Món có cold brew thêm `needsBean: true`. Combo cho chọn Moka thêm `moka: '500ml'` hoặc `moka: '1L'`.
 - Ảnh: bỏ file ảnh vào thư mục `img/`, ghi đúng tên file ở `img:`. Nhớ tải cả ảnh lên GitHub.
+
+### Ginger shot
+
+Tab Ginger shot có 3 vị (`gs-do`, `gs-vang`, `gs-xanh`, 22.000đ/chai 30ml) và 2 set (`gs-set-3` 59.000đ, `gs-set-6` 109.000đ). Cả 5 món dùng `rule: 'sameday'`: đặt trước giờ chốt đơn, giao chiều cùng ngày. Đổi giá set thì sửa cả `price:` (giá bán) và `listPrice:` (giá gạch, bằng tổng giá lẻ); số "Tiết kiệm" tự tính. Mẹo uống nằm ở `GINGER_TIPS`.
 
 ### Thay ảnh sản phẩm
 
