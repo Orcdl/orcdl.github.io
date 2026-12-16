@@ -658,15 +658,15 @@ button[disabled]{cursor:not-allowed}
 <div id="view-home" class="page">
   <div class="announce" id="announce"></div>
   <header class="topbar">
-    <a class="wordmark" href="#sua" data-action="tab" data-tab="sua" aria-label="Tạp hóa thiên nhiên, về đầu trang">
+    <a class="wordmark" href="#ginger" data-action="tab" data-tab="ginger" aria-label="Tạp hóa thiên nhiên, về đầu trang">
       <span class="wordmark__name">Tạp hóa thiên nhiên</span>
       <span class="wordmark__sub">Nhà làm · Đà Lạt</span>
     </a>
     <div class="topbar__right">
       <nav class="topbar__nav" aria-label="Điều hướng">
-        <a href="#sua" data-action="tab" data-tab="sua">Sữa nấu tươi</a>
-        <a href="#coldbrew" data-action="tab" data-tab="coldbrew">Cold brew &amp; cốt dâu</a>
         <a href="#ginger" data-action="tab" data-tab="ginger">Ginger shot</a>
+        <a href="#coldbrew" data-action="tab" data-tab="coldbrew">Cold brew &amp; cốt dâu</a>
+        <a href="#sua" data-action="tab" data-tab="sua">Sữa nấu tươi</a>
         <a href="#hoi-dap" data-action="scroll" data-target="hoi-dap">Hỏi đáp</a>
       </nav>
       <button class="cartbtn" type="button" data-action="open-cart" aria-label="Mở giỏ hàng">
@@ -693,15 +693,15 @@ button[disabled]{cursor:not-allowed}
   </section>
 
   <div class="tabs" id="tabs" role="tablist" aria-label="Nhóm sản phẩm">
-    <button class="tab tab--sua" type="button" role="tab" id="tabbtn-sua" aria-controls="tab-sua" aria-selected="true" data-action="tab" data-tab="sua">Sữa nấu tươi</button>
+    <button class="tab tab--gung" type="button" role="tab" id="tabbtn-ginger" aria-controls="tab-ginger" aria-selected="true" data-action="tab" data-tab="ginger">Ginger shot</button>
     <button class="tab tab--dau" type="button" role="tab" id="tabbtn-coldbrew" aria-controls="tab-coldbrew" aria-selected="false" data-action="tab" data-tab="coldbrew">Cold brew &amp; cốt dâu</button>
-    <button class="tab tab--gung" type="button" role="tab" id="tabbtn-ginger" aria-controls="tab-ginger" aria-selected="false" data-action="tab" data-tab="ginger">Ginger shot</button>
+    <button class="tab tab--sua" type="button" role="tab" id="tabbtn-sua" aria-controls="tab-sua" aria-selected="false" data-action="tab" data-tab="sua">Sữa nấu tươi</button>
   </div>
 
   <main>
-    <div id="tab-sua" role="tabpanel" aria-labelledby="tabbtn-sua"></div>
+    <div id="tab-ginger" class="gs" role="tabpanel" aria-labelledby="tabbtn-ginger"></div>
     <div id="tab-coldbrew" class="narrow" role="tabpanel" aria-labelledby="tabbtn-coldbrew" hidden></div>
-    <div id="tab-ginger" class="gs" role="tabpanel" aria-labelledby="tabbtn-ginger" hidden></div>
+    <div id="tab-sua" role="tabpanel" aria-labelledby="tabbtn-sua" hidden></div>
   </main>
 
   <div class="ticker" aria-hidden="true"><span>Nấu theo đơn ·</span><span>Giao chiều nội thành ·</span><span>Nhà làm Đà Lạt ·</span><span>Nấu theo đơn ·</span><span>Giao chiều nội thành ·</span><span>Nhà làm Đà Lạt ·</span><span>Nấu theo đơn ·</span><span>Giao chiều nội thành ·</span><span>Nhà làm Đà Lạt ·</span><span>Nấu theo đơn ·</span><span>Giao chiều nội thành ·</span><span>Nhà làm Đà Lạt ·</span></div>
@@ -1108,7 +1108,7 @@ const mokaFee = (p, beanId) => (beanId === 'moka' && p.moka ? CONFIG.MOKA_FEE[p.
 /* ===================== Trạng thái ===================== */
 const state = {
   view: 'home',            // home | cart | thanks | error
-  tab: 'sua',              // sua | coldbrew | ginger
+  tab: 'ginger',           // ginger | coldbrew | sua (tab đầu tiên là trang chủ)
   cart: [],                // { id, productId, bean, date, qty } hoặc gói tuần { id, productId, pack:[{id, iso}], date, qty }
   sheet: null,             // { productId, bean, date, qty, option }
   payment: null,           // id trong CONFIG.PAYMENT_METHODS
@@ -1401,7 +1401,8 @@ function renderGinger() {
 }
 
 /* ===================== Điều hướng ===================== */
-const TABS = ['sua', 'coldbrew', 'ginger'];
+const TABS = ['ginger', 'coldbrew', 'sua'];   // thứ tự hiển thị; TABS[0] là tab trang chủ (có hero)
+const HOME_TAB = TABS[0];
 let shownView = null;
 function renderView() {
   if (shownView !== null && shownView !== state.view) hideToast();   // toast của view cũ không đi theo sang view mới
@@ -1411,7 +1412,7 @@ function renderView() {
     $('#tab-' + t).hidden = state.tab !== t;
     $('#tabbtn-' + t).setAttribute('aria-selected', String(state.tab === t));
   });
-  const home = state.tab === 'sua';
+  const home = state.tab === HOME_TAB;
   $('#hero').hidden = !home;
   $('#tabs').classList.toggle('is-top', !home);
   renderCartBar();
@@ -1423,7 +1424,7 @@ function setTab(tab, scroll) {
   history.replaceState(null, '', '#' + tab);
   renderView();
   if (scroll) {
-    if (tab !== 'sua') window.scrollTo(0, 0);
+    if (tab !== HOME_TAB) window.scrollTo(0, 0);
     else $('#tabs').scrollIntoView({ block: 'start' });
   }
 }
@@ -1974,7 +1975,7 @@ document.addEventListener('click', e => {
   else if (a === 'remove') removeEntry(+el.dataset.id);
   else if (a === 'retry') submitOrder();
   else if (a === 'copy-code') toast(copyText(state.lastOrder ? state.lastOrder.code : '') ? 'Đã sao chép mã đơn' : 'Chưa sao chép được');
-  else if (a === 'finish') { state.tab = 'sua'; go('home'); history.replaceState(null, '', '#sua'); }
+  else if (a === 'finish') { state.tab = HOME_TAB; go('home'); history.replaceState(null, '', '#' + HOME_TAB); }
 });
 $('#order-form').addEventListener('submit', e => { e.preventDefault(); submitOrder(); });
 $('#order-form').addEventListener('input', e => {
