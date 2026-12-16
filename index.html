@@ -250,6 +250,24 @@ button[disabled]{cursor:not-allowed}
 .gs .why__note{font:400 var(--fs-small)/1.6 var(--font-body);color:var(--color-ink-2)}
 .notice{display:flex;align-items:center;gap:8px;background:var(--color-dau-tint);color:var(--color-dau);border-radius:var(--radius-sm);padding:12px 14px;font:600 var(--fs-small)/1.4 var(--font-body)}
 .notice--gung{background:var(--color-gung-tint);color:var(--color-gung)}
+/* Ginger shot · thẻ 6 vị */
+.shots{padding:24px var(--page-x) 0;display:grid;grid-template-columns:1fr;gap:20px}
+.shot{display:flex;flex-direction:column;background:var(--color-white);border:1px solid var(--color-ink);overflow:hidden}
+.shot__img{position:relative;aspect-ratio:4/3;background:#1d1510;overflow:hidden;border-bottom:4px solid var(--hue)}
+.shot__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shot__no{position:absolute;right:12px;bottom:10px;font:800 13px/1 var(--font-heading);letter-spacing:.08em;color:#fff;background:var(--hue);padding:6px 8px;border-radius:var(--radius-xs)}
+.shot__body{flex:1;display:flex;flex-direction:column;gap:8px;padding:16px 16px 18px}
+.shot__tag{align-self:flex-start;font:700 var(--fs-kicker)/1.25 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--hue);background:color-mix(in srgb,var(--hue) 12%,#fff);padding:5px 9px;border-radius:var(--radius-xs)}
+.shot__name{margin:0;font:800 17px/1.25 var(--font-heading);text-transform:uppercase;letter-spacing:.02em}
+.shot__desc{margin:0;flex:1;font:400 var(--fs-small)/1.55 var(--font-body);color:var(--color-ink-2)}
+.shot__buy{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
+.shot__price{font:800 19px/1 var(--font-heading);color:var(--color-dau)}
+.shot__price small{font:400 var(--fs-small)/1 var(--font-body);color:var(--color-ink-3)}
+@media (hover:hover){.shot:hover .shot__img img{transform:scale(1.04)}}
+@media (min-width:600px) and (max-width:959px){.shots{grid-template-columns:repeat(2,1fr)}}
+.pack--poster{padding-top:0}
+.gs .pack-wrap:has(.pack--poster){order:-1}
+.pack__poster{display:block;flex:none;max-width:none;width:calc(100% + 44px);height:auto;margin:0 -22px;aspect-ratio:1;object-fit:cover}
 .notice svg{flex:none}
 .menu{padding:32px 0 0;display:flex;flex-direction:column}
 .menu__row{display:flex;gap:12px;align-items:flex-start;padding:14px var(--page-x)}
@@ -568,6 +586,20 @@ button[disabled]{cursor:not-allowed}
   .nut__price{font-size:22px}
   .nut__buy .btn{padding:0 20px;font-size:15px}
   .nut__arrow{display:none}
+  .shots{padding-top:40px;grid-template-columns:repeat(3,1fr);gap:28px}
+  .shot__body{padding:20px 22px 22px;gap:10px}
+  .shot__name{font-size:20px}
+  .shot__desc{font-size:15px}
+  .shot__price{font-size:22px}
+  .gs .duo{grid-template-columns:minmax(0,1fr);gap:28px}
+  .gs .pack.pack--poster{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-content:center;column-gap:44px;row-gap:18px;padding:0 44px 0 0}
+  .pack--poster .pack__poster{grid-column:1;grid-row:1/span 4;width:100%;max-width:100%;height:auto;margin:0}
+  .pack--poster>:not(.pack__poster){grid-column:2}
+  .pack--poster .pack__top{align-self:end}
+  .pack--poster .pack__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .pack--poster .pack__buy{align-self:start}
+  .gs .pack:not(.pack--poster){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;align-items:end;gap:16px 48px}
+  .gs .pack:not(.pack--poster) .pack__top{grid-column:1/-1}
   .duo{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:stretch;padding:80px var(--page-x) 0}
   .duo--single{grid-template-columns:minmax(0,640px);justify-content:center}
   .pack-wrap,.daily{padding:0}
@@ -894,16 +926,24 @@ const CONFIG = {
       items: ['hanh-nhan', 'gao-rang', 'bi-do'], price: 185000, listPrice: 195000, tag: 'Tiết kiệm 10k', bottles: 1, img: 'chai-pet-tay.png' },
 
     // Nhóm D · Ginger shot (ép lạnh buổi sáng, đặt trước giờ chốt là giao chiều cùng ngày)
-    { id: 'gs-do', type: 'ginger', rule: 'sameday', name: 'Ginger shot Đỏ', label: 'Ngọt dịu',
-      desc: 'Gừng, nghệ, cà rốt, củ dền, cam. Ngọt dịu, đậm đà.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-do.jpg' },
-    { id: 'gs-vang', type: 'ginger', rule: 'sameday', name: 'Ginger shot Vàng', label: 'Hợp người mới uống',
-      desc: 'Gừng, dứa, chanh, bạc hà, cam, tiêu. Chua ngọt, dễ uống.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-vang.jpg' },
-    { id: 'gs-xanh', type: 'ginger', rule: 'sameday', name: 'Ginger shot Xanh', label: 'Ít ngọt',
-      desc: 'Gừng, cần tây, dưa leo, táo, nghệ. Thanh mát, ít ngọt.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-xanh.jpg' },
-    { id: 'gs-set-3', type: 'gingerset', rule: 'sameday', name: 'Set 3 vị', kicker: 'thử đủ vị', desc: 'Mỗi vị 1 chai: Đỏ, Vàng, Xanh',
+    // Thứ tự đi theo màu, giống hàng chai trong ảnh combo: đỏ → cam → vàng cam → vàng → vàng kem → xanh.
+    // img: ảnh thẻ 4:3 (cắt từ poster) · thumb: ảnh vuông nhỏ cho bảng chọn và giỏ hàng · hue: màu điểm nhấn của vị
+    { id: 'gs-do', type: 'ginger', rule: 'sameday', name: 'Red shot · vị đỏ', label: 'Ngọt dịu, đậm đà', hue: '#9B1C31',
+      desc: 'Gừng, nghệ, cà rốt, củ dền và cam tươi. Ngọt dịu, đậm đà, ấm nồng tự nhiên.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-red.jpg', thumb: 'gs-red-thumb.jpg' },
+    { id: 'gs-cam', type: 'ginger', rule: 'sameday', name: 'Orange shot · vị cam đậm', label: 'Chua thơm đậm', hue: '#D9561C',
+      desc: 'Cà rốt, chanh dây, gừng và nghệ tươi. Chua thơm đậm, hậu ấm tự nhiên.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-orange.jpg', thumb: 'gs-orange-thumb.jpg' },
+    { id: 'gs-golden', type: 'ginger', rule: 'sameday', name: 'Golden shot · vị vàng cam', label: 'Vị cổ điển', hue: '#C97A0A',
+      desc: 'Táo đỏ, cam tươi, gừng, nghệ và tiêu đen. Vị cổ điển, dễ gần, ngọt dịu ấm bụng.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-golden.jpg', thumb: 'gs-golden-thumb.jpg' },
+    { id: 'gs-vang', type: 'ginger', rule: 'sameday', name: 'Yellow shot · vị vàng', label: 'Hợp người mới uống', hue: '#B08A00',
+      desc: 'Gừng, dứa, chanh, bạc hà, cam và tiêu đen. Chua ngọt dịu, the mát, dễ uống.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-yellow.jpg', thumb: 'gs-yellow-thumb.jpg' },
+    { id: 'gs-kem', type: 'ginger', rule: 'sameday', name: 'Cream shot · vị vàng kem', label: 'Ngọt thanh, êm', hue: '#9A7B3F',
+      desc: 'Lê tươi, gừng và cốt quế. Ngọt thanh, êm cổ họng.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-cream.jpg', thumb: 'gs-cream-thumb.jpg' },
+    { id: 'gs-xanh', type: 'ginger', rule: 'sameday', name: 'Green shot · vị xanh', label: 'Ít ngọt', hue: '#3F7A2A',
+      desc: 'Gừng, cần tây, dưa leo, táo xanh và nghệ tươi. Thanh mát, ít ngọt, sảng khoái.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-green.jpg', thumb: 'gs-green-thumb.jpg' },
+    { id: 'gs-set-3', type: 'gingerset', rule: 'sameday', name: 'Set 3 vị', kicker: 'thử vị', desc: 'Mỗi vị 1 chai: Đỏ, Vàng, Xanh',
       items: [['gs-do', 1], ['gs-vang', 1], ['gs-xanh', 1]], unit: '3 chai 30ml', price: 59000, listPrice: 66000, bottles: 3, img: 'gs-bo-3.jpg' },
-    { id: 'gs-set-6', type: 'gingerset', rule: 'sameday', name: 'Set 6 chai', kicker: 'uống cả tuần', desc: 'Mỗi vị 2 chai, kèm freeship nội thành',
-      items: [['gs-do', 2], ['gs-vang', 2], ['gs-xanh', 2]], unit: '6 chai 30ml', price: 109000, listPrice: 132000, bottles: 6, freeship: true, img: 'gs-bo-3.jpg' },
+    { id: 'gs-set-6', type: 'gingerset', rule: 'sameday', name: 'Combo 6 vị', kicker: 'đủ cả 6 vị', desc: 'Mỗi vị 1 chai, kèm freeship nội thành Đà Lạt',
+      items: [['gs-do', 1], ['gs-cam', 1], ['gs-golden', 1], ['gs-vang', 1], ['gs-kem', 1], ['gs-xanh', 1]], unit: '6 chai 30ml', price: 109000, listPrice: 132000, bottles: 6, freeship: true, img: 'gs-combo-6.jpg', poster: 'gs-combo-6.jpg' },
 
     // Nhóm C · Cold brew & combo
     { id: 'chai-lac-dau', type: 'coldbrew', rule: 'nextday', name: 'Chai lắc dâu 330ml',
@@ -948,7 +988,7 @@ const FAQ = [
   { q: 'Trẻ em uống cold brew được không?', a: 'Cold brew có caffeine, không dành cho trẻ em.' },
   { q: 'Sao hàng giao bằng chai nhựa?', a: 'Sữa hạt, cold brew và cốt dâu giao bằng chai nhựa PET để tiện vận chuyển. Ginger shot đựng chai thủy tinh 30ml.' },
   { q: 'Phí ship tính thế nào?', get a() { return CONFIG.SHIP_ZONES.map(z => `${z.name}: ${z.fee == null ? 'shop báo riêng' : money(z.fee)}`).join('. ') + `. Khoảng cách tính từ ${CONFIG.SHIP_FROM}, mỗi ngày giao tính ship 1 lần. Gói cả tuần được tặng ship 1 ngày.`; } },
-  { q: 'Khi nào được freeship?', a: FREESHIP_TEXT + '. Set 6 chai ginger shot được freeship luôn.' },
+  { q: 'Khi nào được freeship?', a: FREESHIP_TEXT + '. Combo 6 vị ginger shot được freeship luôn.' },
 ];
 const STEPS = [
   { icon: '●', tag: '30ml', t: 'Cốt dâu và đá', d: 'Cho 30ml cốt dâu vào ly, thêm đá.' },
@@ -969,7 +1009,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
 const moneyK = n => (n % 1000 === 0 ? n / 1000 : (n / 1000).toFixed(1).replace('.', ',')) + 'k';
-const countWord = n => ['Không', 'Một', 'Hai', 'Ba', 'Bốn', 'Năm'][n] || String(n);
+const countWord = n => ['Không', 'Một', 'Hai', 'Ba', 'Bốn', 'Năm', 'Sáu'][n] || String(n);
 const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 const prod = id => CONFIG.PRODUCTS.find(p => p.id === id);
 const byType = type => CONFIG.PRODUCTS.filter(p => p.type === type);
@@ -1106,7 +1146,7 @@ function cartLines() {
     let meta = p.type === 'coldbrew' || p.type === 'syrup' ? (p.type === 'syrup' ? p.yield : p.desc.split(',')[0]) : `${p.unitShort || p.unit} · ${money(p.price)}`;
     if (fee) meta += ` · Moka +${moneyK(fee)}`;
     lines.push({
-      entryId: e.id, date: e.date, name: p.name + (b ? ` · hạt ${b.name}` : ''), img: p.img, qty: e.qty, bottles: p.bottles * e.qty,
+      entryId: e.id, date: e.date, name: p.name + (b ? ` · hạt ${b.name}` : ''), img: p.thumb || p.img, qty: e.qty, bottles: p.bottles * e.qty,
       total: goods + fee * e.qty, saved: p.price * e.qty - goods, meta, valid: stillOrderable(p, e.date), freeship: !!p.freeship,
     });
   });
@@ -1319,22 +1359,20 @@ function renderColdbrew() {
 
 function renderGinger() {
   const shots = byType('ginger'), sets = byType('gingerset');
-  const cards = shots.map((p, i) => `<div class="nut">
-      <div class="nut__row">
-        <div class="nut__img"><img src="${imgSrc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
-        <div class="nut__body">
-          <span class="tag tag--gung">${esc(p.label)}</span>
-          <div class="nut__name">${esc(p.name)}</div>
-          <div class="nut__desc">${esc(p.desc)}</div>
-          <div class="nut__buy">
-            <div class="nut__prices"><div class="nut__price">${money(p.price)}</div></div>
-            <button class="btn btn--outline-gung btn--sm" type="button" data-action="add" data-id="${p.id}" aria-label="Thêm ${esc(p.name)}">Thêm</button>
-          </div>
+  const cards = shots.map((p, i) => `<article class="shot" style="--hue:${p.hue || 'var(--color-gung)'}">
+      <div class="shot__img"><img src="${imgSrc(p.img)}" alt="${esc(p.name)}: ${esc(p.desc)}" width="1200" height="900" loading="${i < 2 ? 'eager' : 'lazy'}"><span class="shot__no">${String(i + 1).padStart(2, '0')}</span></div>
+      <div class="shot__body">
+        <span class="shot__tag">${esc(p.label)}</span>
+        <h3 class="shot__name">${esc(p.name)}</h3>
+        <p class="shot__desc">${esc(p.desc)}</p>
+        <div class="shot__buy">
+          <div class="shot__price">${money(p.price)}<small> / ${esc(p.unitShort)}</small></div>
+          <button class="btn btn--outline-gung btn--sm" type="button" data-action="add" data-id="${p.id}" aria-label="Thêm ${esc(p.name)}">Thêm</button>
         </div>
       </div>
-      ${i < shots.length - 1 ? `<div class="nut__arrow">${ARROW}</div>` : ''}
-    </div>`).join('');
-  const setCards = sets.map(p => `<div class="pack-wrap"><div class="pack">
+    </article>`).join('');
+  const setCards = sets.map(p => `<div class="pack-wrap"><div class="pack${p.poster ? ' pack--poster' : ''}">
+      ${p.poster ? `<img class="pack__poster" src="${imgSrc(p.poster)}" alt="${esc(p.name)} ${money(p.price)}, freeship nội thành Đà Lạt" width="1200" height="1200" loading="lazy">` : ''}
       <div class="pack__top"><div class="pack__kicker">${esc(p.kicker)}</div>${p.listPrice ? `<span class="pack__save">Tiết kiệm ${moneyK(p.listPrice - p.price)}</span>` : ''}</div>
       <div class="pack__title"><div class="pack__name">${esc(p.name)}</div><div class="pack__lead">${esc(p.desc)}</div></div>
       <div class="pack__list">${p.items.map(([id, n]) => `<div><b>${n} ×</b><span>${esc(prod(id).name)}</span></div>`).join('')}</div>
@@ -1353,7 +1391,7 @@ function renderGinger() {
       <p>Gừng sẻ tươi ép lạnh cùng rau củ quả, ép từng mẻ nhỏ mỗi sáng. Không thêm đường, không pha nước, không chất bảo quản.</p>
       <div class="notice notice--gung">${ICON_CLOCK(18, 1.8)}Đặt trước ${cutoffLabel()} sáng – ép xong giao chiều cùng ngày ${CONFIG.DELIVERY_WINDOW}</div>
     </section>
-    <div class="nuts" style="--n:${shots.length}">${cards}</div>
+    <div class="shots">${cards}</div>
     <div class="duo${sets.length > 1 ? '' : ' duo--single'}">${setCards}</div>
     <section class="sec why">
       <h2>Cách uống</h2>
@@ -1478,7 +1516,7 @@ function renderSheet() {
   const plain = p.type === 'coldbrew';
   let html = `<div class="sheet__grab" data-grab><span></span></div>
     <div class="sheet__head" data-grab>
-      ${plain ? '' : `<img class="sheet__img" src="${imgSrc(p.img)}" alt="">`}
+      ${plain ? '' : `<img class="sheet__img" src="${imgSrc(p.thumb || p.img)}" alt="">`}
       <div class="sheet__title">
         <div class="sheet__nameline"><span class="sheet__name${plain ? ' sheet__name--lg' : ''}">${esc(p.name)}</span>${plain && p.tag ? `<span class="hot-tag hot-tag--solid">${esc(p.tag)}</span>` : ''}</div>
         <span class="sheet__sub">${esc(sub)}</span>

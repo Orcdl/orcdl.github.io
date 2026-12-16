@@ -222,7 +222,7 @@ Copy nguyên một dòng món cùng nhóm, dán xuống ngay dưới, rồi sử
 
 ### Ginger shot
 
-Tab Ginger shot có 3 vị (`gs-do`, `gs-vang`, `gs-xanh`, 22.000đ/chai 30ml) và 2 set (`gs-set-3` 59.000đ, `gs-set-6` 109.000đ). Cả 5 món dùng `rule: 'sameday'`: đặt trước giờ chốt đơn, giao chiều cùng ngày. Đổi giá set thì sửa cả `price:` (giá bán) và `listPrice:` (giá gạch, bằng tổng giá lẻ); số "Tiết kiệm" tự tính. Mẹo uống nằm ở `GINGER_TIPS`.
+Tab Ginger shot có 6 vị, xếp theo màu như hàng chai trong ảnh combo: `gs-do` (Red), `gs-cam` (Orange), `gs-golden` (Golden), `gs-vang` (Yellow), `gs-kem` (Cream), `gs-xanh` (Green), cùng giá 22.000đ/chai 30ml. Có 2 set: `gs-set-3` (Set 3 vị: Đỏ, Vàng, Xanh, 59.000đ) và `gs-set-6` (Combo 6 vị, mỗi vị 1 chai, 109.000đ, freeship). Cả 8 món dùng `rule: 'sameday'`: đặt trước giờ chốt đơn, giao chiều cùng ngày. Mỗi vị có `img` (ảnh thẻ 4:3 cắt từ poster, `img/gs-<màu>.jpg`), `thumb` (ảnh vuông nhỏ cho bảng chọn và giỏ hàng) và `hue` (màu viền, nhãn, số thứ tự). Combo có thêm `poster` (`img/gs-combo-6.jpg`); ảnh này in sẵn giá 109.000đ, nên đổi giá combo thì thay cả ảnh. Đổi giá set thì sửa cả `price:` (giá bán) và `listPrice:` (giá gạch, bằng tổng giá lẻ); số "Tiết kiệm" tự tính. Mẹo uống nằm ở `GINGER_TIPS`.
 
 ### Thay ảnh sản phẩm
 
