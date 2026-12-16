@@ -975,6 +975,13 @@ const FREESHIP_TEXT = `Freeship từ ${CONFIG.FREESHIP_MIN_BOTTLES} chai cùng n
 const WHY = ['Ngâm hạt qua đêm', 'Rửa sạch', 'Nấu và đun sôi lại trước khi đóng chai', 'Nấu theo đơn', 'Không chất bảo quản'];
 const packShipText = p => `Giao ${p.items.length} ngày, tặng ship 1 ngày, ${p.items.length - 1} ngày còn lại tính ship theo khu vực`;
 const FAQ = [
+  // Ginger shot (tab đầu trang nên hỏi đáp ginger shot đứng trước)
+  { q: 'Ginger shot là gì, uống thế nào?', a: 'Ginger shot là một chai nhỏ 30ml gừng tươi ép lạnh cùng rau củ quả, uống một hơi là hết. Lắc đều rồi uống vào buổi sáng. Dạ dày nhạy cảm thì uống sau bữa ăn nhẹ.' },
+  { q: 'Ginger shot có cay không? Mới uống nên chọn vị nào?', a: 'Gừng tươi nên vị nào cũng có độ cay ấm. Mới uống thì chọn Yellow shot (dứa, cam, bạc hà, chua ngọt the mát) hoặc Cream shot (lê, quế, ngọt thanh). Thích ít ngọt thì Green shot, thích đậm vị thì Orange shot. Chưa biết chọn gì thì lấy Combo 6 vị để thử đủ cả.' },
+  { q: 'Ginger shot có thêm đường không? Sao vẫn có vị ngọt?', a: 'Không thêm đường, không pha nước, không chất bảo quản. Vị ngọt đến từ trái cây và củ quả ép cùng, như cam, táo, dứa, lê, cà rốt, củ dền.' },
+  { q: 'Đặt ginger shot khi nào thì được giao?', get a() { return `Ginger shot ép mỗi sáng. Đặt trước ${cutoffLabel()} sáng là giao chiều cùng ngày, ${CONFIG.DELIVERY_WINDOW}. Đặt sau giờ đó thì sớm nhất là chiều hôm sau. Bạn chọn được ngày giao khi thêm vào giỏ.`; } },
+  { q: 'Ginger shot bị lắng hoặc tách lớp có sao không?', a: 'Không sao. Gừng, nghệ và thịt quả lắng xuống đáy chai là tự nhiên. Lắc đều trước khi uống là được.' },
+  { q: 'Trẻ em, người mang thai uống ginger shot được không?', a: 'Ginger shot khá cay và đậm nên không dành cho trẻ nhỏ. Nếu đang mang thai, cho con bú hoặc dùng thuốc thường xuyên, bạn hỏi ý bác sĩ trước khi uống mỗi ngày nhé.' },
   { q: 'Bảo quản từng loại thế nào?', a: 'Sữa hạt: tủ lạnh, dùng trong 3 ngày. Cold brew: giữ ngăn mát. Cốt dâu: ngăn mát, dùng trong 2 tuần. Ginger shot: ngăn mát, ngon nhất trong 3–4 ngày kể từ lúc ép.' },
   { q: 'Sữa bị lắng có sao không?', a: 'Sữa lắng là tự nhiên. Lắc đều trước khi uống.' },
   { q: 'Bé mấy tuổi uống được sữa hạt?', a: 'Bé từ 2 tuổi uống được sữa hạt với lượng nhỏ. Bé dưới 2 tuổi chưa nên uống, và sữa hạt không thay sữa mẹ hay sữa công thức.' },
