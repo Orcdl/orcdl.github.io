@@ -1178,7 +1178,10 @@ const shipLabel = g => g.free ? 'Freeship' : g.packFree ? PACK_FREE_TEXT : g.shi
 
 /* ===================== Dựng trang chính ===================== */
 function renderStatic() {
-  $('#announce').textContent = [promoText(), FREESHIP_TEXT].filter(Boolean).join(' · ');
+  // Thanh thông báo đầu trang chỉ hiện khi đang có khuyến mãi (CONFIG.PROMO)
+  const promo = promoText();
+  $('#announce').textContent = promo;
+  $('#announce').hidden = !promo;
   $$('[data-phone]').forEach(el => { el.textContent = CONFIG.PHONE_DISPLAY; });
   $$('[data-phone-link]').forEach(el => { el.href = 'tel:' + CONFIG.PHONE; });
   $$('[data-fb-link]').forEach(el => { el.href = 'https://' + CONFIG.FACEBOOK; el.textContent = CONFIG.FACEBOOK; });
