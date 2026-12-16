@@ -1847,6 +1847,22 @@ async function sendDay(order, g, index) {
     if (!data || data.success !== true) throw new Error((data && data.message) || 'Web3Forms từ chối đơn');
   } finally { clearTimeout(timer); }
 }
+/* Báo Google Analytics có đơn mới. Chỉ gửi mã đơn, món và số tiền; không gửi tên, SĐT, địa chỉ, ghi chú.
+   Lỗi ở đây không được làm hỏng đơn của khách nên bọc try/catch. */
+function trackPurchase(order) {
+  try {
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'purchase', {
+      transaction_id: order.code,
+      currency: 'VND',
+      value: order.goods,
+      shipping: order.ship || 0,
+      items: order.groups.flatMap(g => g.lines.filter(l => l.pack !== 'child').map(l => ({
+        item_id: l.name, item_name: l.name, quantity: l.qty, price: l.qty ? l.total / l.qty : 0,
+      }))),
+    });
+  } catch (err) { console.warn('Không ghi được đơn vào Analytics:', err); }
+}
 async function submitOrder() {
   if (state.sending || !state.cart.length) return;
   const customer = readForm();
@@ -1885,6 +1901,7 @@ async function submitOrder() {
     state.zone = null;
     renderThanks(order);
     go('thanks');
+    trackPurchase(order);
   } catch (err) {
     console.error('Gửi đơn lỗi:', err);
     state.sending = false;
