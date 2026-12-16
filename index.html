@@ -153,8 +153,8 @@ button[disabled]{cursor:not-allowed}
 .hero__cta{display:flex;gap:12px;align-items:center}
 .hero__cta .btn{padding:0 28px}
 .hero__phone{display:none}
-.hero__figure{position:relative;align-self:center;width:min(100%,320px)}
-.hero__figure img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--color-ink)}
+.hero__figure{position:relative;align-self:center;width:100%}
+.hero__figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--color-ink)}
 .tabs{padding:0 var(--page-x);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;scroll-margin-top:12px}
 .tabs.is-top{padding-top:8px}
 .tab{min-height:56px;padding:0 4px;border-radius:var(--radius-sm);border:1px solid var(--color-line);background:var(--color-surface);color:var(--color-ink);font:600 15px/1.2 var(--font-body);transition:background var(--dur) var(--ease)}
@@ -539,14 +539,14 @@ button[disabled]{cursor:not-allowed}
   .cartbtn svg{width:18px;height:18px}
   .cartbtn__label{display:inline}
   .cartbtn__badge{display:none}
-  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;padding:40px var(--page-x) 56px}
+  .hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:48px;align-items:center;padding:40px var(--page-x) 56px}
   .hero__text{gap:24px}
   .hero .kicker{font-size:13px}
   .hero h1{font-size:56px;line-height:1.08}
   .hero__cta .btn{min-height:52px;padding:0 32px;font-size:16px}
   .hero__phone{display:inline;font:400 14px/1.4 var(--font-body);color:var(--color-ink-2)}
-  .hero__figure{justify-self:center;width:440px}
-  .hero__figure img{width:440px;height:440px}
+  .hero__figure{justify-self:stretch;width:100%}
+  .hero__figure img{width:100%;height:auto}
   .tabs{gap:12px}
   .tab{min-height:64px;font-size:18px}
   .sec{padding-top:80px}
@@ -681,7 +681,7 @@ button[disabled]{cursor:not-allowed}
       </div>
     </div>
     <div class="hero__figure">
-      <img src="img/gs-combo-6.jpg" alt="Combo 6 vị ginger shot ép lạnh, 109.000đ, freeship nội thành Đà Lạt" width="1200" height="1200" fetchpriority="high">
+      <img src="img/gs-banner-6-vi.jpg" alt="Ginger shot ép lạnh chai 30ml, 6 vị tươi nguyên chất" width="1600" height="900" fetchpriority="high">
     </div>
   </section>
 
@@ -825,7 +825,7 @@ button[disabled]{cursor:not-allowed}
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9CBB0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
   <span id="toast-text"></span>
 </div>
-<noscript><p class="noscript">Trang đặt hàng cần bật JavaScript. Bạn cũng có thể nhắn Zalo 0387 566 754 để đặt.</p></noscript>
+<noscript><p class="noscript">Trang đặt hàng cần bật JavaScript. Bạn cũng có thể nhắn Zalo 0948 849 754 để đặt.</p></noscript>
 
 <script>
 /* =====================================================================
@@ -837,8 +837,8 @@ const CONFIG = {
   WEB3FORMS_KEY: '3e3c05bc-e5b6-4107-a25d-33eb61aa35df',
 
   SHOP_NAME: 'Tạp hóa thiên nhiên',
-  PHONE: '0387566754',                 // dùng cho link Zalo và gọi điện
-  PHONE_DISPLAY: '0387 566 754',
+  PHONE: '0948849754',                 // dùng cho link Zalo và gọi điện
+  PHONE_DISPLAY: '0948 849 754',
   FACEBOOK: 'facebook.com/taphoathiennhien',
 
   TIMEZONE: 'Asia/Ho_Chi_Minh',        // mọi phép tính ngày giờ theo giờ Việt Nam
