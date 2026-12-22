@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="liti.css">
+<link rel="stylesheet" href="doc-thu.css">
 </head>
 <body>
 
@@ -65,9 +66,9 @@
       <h2>Ăn dặm không khó, khó là ngày nào cũng phải nghĩ</h2>
     </div>
     <ul class="moments">
-      <li><b>6 giờ sáng</b>Đứng trước tủ lạnh, con đã dậy mà vẫn chưa biết sáng nay nấu cháo gì.</li>
-      <li><b>Bữa trưa</b>Muốn cho con tự bốc nhưng không chắc cắt to cỡ nào, mềm đến đâu là an toàn.</li>
-      <li><b>Cuối tuần</b>Ra chợ mua theo cảm tính, giữa tuần lại thiếu rau, thừa thịt, đồ trữ đông lẫn lộn.</li>
+      <li><b>6 giờ sáng</b>Đứng trước tủ lạnh, con đã dậy mà vẫn chưa biết sáng nay nấu cháo gì.<span class="open"><i>Mở sổ ra:</i> bảng tra cứu nhanh bữa sáng (tr. 3), chọn trong 37 món sáng.</span></li>
+      <li><b>Bữa trưa</b>Muốn cho con tự bốc nhưng không chắc cắt to cỡ nào, mềm đến đâu là an toàn.<span class="open"><i>Mở sổ ra:</i> phần Kết hợp BLW và đút thìa (tr. 7), từ đó lật tới mục cắt thức ăn theo kỹ năng tay của con (tr. 13, 14, 24, 31).</span></li>
+      <li><b>Cuối tuần</b>Ra chợ mua theo cảm tính, giữa tuần lại thiếu rau, thừa thịt, đồ trữ đông lẫn lộn.<span class="open"><i>Mở sổ ra:</i> thực đơn 4 tuần (tr. 35 cho bé 8–9 tháng, tr. 43 cho bé 10–12 tháng), nhìn trước cả tuần rồi hãy đi chợ.</span></li>
     </ul>
     <p class="lead-in">Ba mẹ không cần thành đầu bếp. Chỉ cần một cuốn sổ đã nghĩ sẵn hộ.</p>
     <p>Sổ xếp sẵn món theo tuần, ghi rõ tuổi ăn của từng món, kèm giỏ đi chợ và lịch sơ chế một buổi cuối tuần. Ba mẹ chỉ việc mua, nấu và đánh dấu đã nấu.</p>
@@ -111,7 +112,53 @@
   </div>
 </section>
 
-<section>
+<!-- Đọc thử theo câu hỏi -->
+<section class="ask-sec">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Đọc thử theo câu hỏi</div>
+      <h2>Hôm nay bạn đang băn khoăn chuyện gì?</h2>
+      <p>Chọn một câu, mình mở đúng trang sổ cho bạn xem.</p>
+    </div>
+    <div class="asks">
+      <button class="ask" type="button" data-deck="sang" data-ev="ask_sang" aria-haspopup="dialog">
+        <span class="q">Sáng nay con ăn gì?</span>
+        <span class="a">Tra cứu nhanh bữa sáng, rồi công thức cháo cá hồi bí đỏ mồng tơi</span>
+        <span class="go">Mở 2 trang sổ</span>
+      </button>
+      <button class="ask" type="button" data-deck="blw" data-ev="ask_blw" aria-haspopup="dialog">
+        <span class="q">Đút thìa hay để con tự bốc?</span>
+        <span class="a">Phần mở đầu: sổ kết hợp BLW và đút thìa, mẹ lo phần nào, con lo phần nào</span>
+        <span class="go">Mở 2 trang sổ</span>
+      </button>
+      <button class="ask" type="button" data-deck="tuan" data-ev="ask_tuan" aria-haspopup="dialog">
+        <span class="q">Tuần này nấu món gì cho đỡ trùng?</span>
+        <span class="a">Thực đơn tuần 1 cho bé 8–9 tháng và bé 10–12 tháng</span>
+        <span class="go">Mở 2 trang sổ</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<dialog class="viewer" id="viewer" aria-labelledby="v-title">
+  <div class="v-bar">
+    <div><h2 id="v-title"></h2><p class="v-count" id="v-count" aria-live="polite"></p></div>
+    <button class="v-x" type="button" id="v-close" aria-label="Đóng">&times;</button>
+  </div>
+  <div class="v-track" id="v-track" tabindex="0" aria-label="Trang sổ, vuốt ngang để chuyển trang"></div>
+  <p class="v-cap" id="v-cap"></p>
+  <div class="v-nav">
+    <button class="v-btn" type="button" id="v-prev">Trước</button>
+    <button class="v-btn" type="button" id="v-zoom" aria-pressed="false">Phóng to</button>
+    <button class="v-btn" type="button" id="v-next">Tiếp</button>
+  </div>
+  <div class="v-cta">
+    <a class="btn solid" href="#chon-goi" id="v-buy" data-ev="viewer_buy">Đặt mua sổ</a>
+    <a class="btn ghost" href="xem-thu.pdf" target="_blank" rel="noopener" data-ev="viewer_sample">Đọc thử 18 trang</a>
+  </div>
+</dialog>
+
+<section style="padding-top:0">
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Xem trước vài trang</div>
@@ -235,6 +282,7 @@
   <div class="wrap">
     <div class="head"><div class="eyebrow">Câu hỏi thường gặp</div><h2>Ba mẹ hay hỏi</h2></div>
     <div class="faq">
+      <details><summary>Có Google với AI rồi, sao còn cần sổ này?</summary><p>Nếu bạn chỉ cần một món cho hôm nay thì tìm trên mạng là đủ. Sổ này hợp hơn khi bạn không muốn ngày nào cũng phải tìm lại từ đầu. Trong sổ có 121 món chia sẵn sáng, trưa, tối, món nào cũng ghi tuổi bắt đầu, kèm thực đơn 4 tuần cho bé 8–9 tháng và bé 10–12 tháng. Bạn đọc thử 18 trang trước, thấy hợp rồi hãy mua.</p></details>
       <details><summary>Chuyển khoản xong bao lâu thì nhận được sổ?</summary><p>LITI gửi file PDF qua Zalo chậm nhất trong 24 giờ sau khi bạn gửi ảnh giao dịch, kiểm tra xong là gửi ngay.</p></details>
       <details><summary>Đọc trên điện thoại có bị nhỏ chữ không?</summary><p>Sổ trình bày chữ rõ, chia cột gọn, phóng to trên điện thoại vẫn nét. Bạn có thể mở bản đọc thử 18 trang để xem trước. In ra giấy A4 cũng được.</p></details>
       <details><summary>File lỗi, thiếu trang hoặc lỡ mất file thì sao?</summary><p>Nhắn Zalo LITI, mình gửi lại file cho bạn.</p></details>
@@ -259,5 +307,6 @@
 
 <script src="qrcode.js" defer></script>
 <script src="checkout.js" defer></script>
+<script src="doc-thu.js" defer></script>
 </body>
 </html>
