@@ -15,9 +15,9 @@
        alt:'Trang vai trò của mẹ và của bé: mẹ quyết định ăn món gì, lúc nào, ở đâu; bé quyết định có ăn hay không, ăn nhiều hay ít'}
     ]},
     tuan:{title:'Tuần này nấu món gì cho đỡ trùng?',pages:[
-      {src:'doc-thu/tuan-1-be-8-9-thang.webp',cap:'Phần 4 · Thực đơn tuần 1, bé 8–9 tháng. Phần này bắt đầu từ trang 35. Bản đọc thử chỉ hiện 3 ngày đầu.',
+      {src:'doc-thu/tuan-1-be-8-9-thang.webp',cap:'Phần 4 · Thực đơn tuần 1, bé 8–9 tháng · trang 36 trong sổ. Giỏ đi chợ của tuần ở trang 35. Bản đọc thử chỉ hiện 3 ngày đầu.',
        alt:'Bảng thực đơn 7 ngày tuần 1 cho bé 8–9 tháng, mỗi ngày có món sáng, trưa, tối kèm số món và ô đánh dấu đã nấu'},
-      {src:'doc-thu/tuan-1-be-10-12-thang.webp',cap:'Phần 5 · Thực đơn tuần 1, bé 10–12 tháng. Phần này bắt đầu từ trang 43. Bản đọc thử chỉ hiện 2 ngày đầu.',
+      {src:'doc-thu/tuan-1-be-10-12-thang.webp',cap:'Phần 5 · Thực đơn tuần 1, bé 10–12 tháng · trang 44 trong sổ. Giỏ đi chợ của tuần ở trang 43. Bản đọc thử chỉ hiện 2 ngày đầu.',
        alt:'Bảng thực đơn 7 ngày tuần 1 cho bé 10–12 tháng: sáng cháo đặc, trưa món tự bốc, tối cơm nát, kèm số món'}
     ]}
   };
