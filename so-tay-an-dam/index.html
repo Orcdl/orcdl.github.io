@@ -2,6 +2,25 @@
 <html lang="vi">
 <head>
 <!-- Google Analytics 4 -->
+<script>
+// Trang nằm trong khung nhúng (B12) thường bị trình duyệt chặn cookie, khi đó GA không gửi gì.
+// Nếu đúng là bị chặn thì cho GA ngăn nhớ tạm trong trang: mất khi đóng trang, không lưu vào máy khách.
+(function(){
+  try{
+    if(window.self===window.top)return;
+    document.cookie='liti_thu=1; path=/; Secure; SameSite=Lax';
+    if(document.cookie.indexOf('liti_thu=1')>-1){document.cookie='liti_thu=; path=/; max-age=0; Secure; SameSite=Lax';return}
+    var ngan={};
+    Object.defineProperty(document,'cookie',{configurable:true,
+      get:function(){return Object.keys(ngan).map(function(k){return k+'='+ngan[k]}).join('; ')},
+      set:function(v){
+        v=String(v);var p=v.split(';')[0],i=p.indexOf('='),k=p.slice(0,i).trim();
+        if(i<1)return;
+        if(/expires=Thu, 01 Jan 1970|max-age=0/i.test(v))delete ngan[k];else ngan[k]=p.slice(i+1).trim();
+      }});
+  }catch(e){}
+})();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VT80K0V0V9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -319,7 +338,7 @@
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script src="qrcode.js" defer></script>
-<script src="checkout.js?v=2" defer></script>
+<script src="checkout.js?v=3" defer></script>
 <script src="doc-thu.js?v=3" defer></script>
 </body>
 </html>
