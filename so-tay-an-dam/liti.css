@@ -105,6 +105,8 @@ section{padding-block:64px}
 .plan ul{margin:16px 0 20px;padding-left:18px;display:grid;gap:6px;font-size:15px;color:var(--brown);flex:1}
 .plan .btn{width:100%}
 .plan .btn.ghost{font-size:17px}
+.plan .btn.long{font-size:clamp(14px,4.2vw,16px);padding-inline:6px;white-space:nowrap}
+@media (min-width:861px) and (max-width:1000px){.plan .btn.long{white-space:normal}}
 
 /* 6. Checkout */
 .order{background:var(--ink);color:var(--cream)}
@@ -136,6 +138,10 @@ section{padding-block:64px}
 .qrbox .note{font-size:13px;color:var(--muted);margin-top:10px}
 .qrbox .mini{background:var(--ink);color:var(--cream);margin-top:12px}
 .qrbox .content{font-weight:700;color:var(--ink)}
+/* Bố cục ba phần: chọn sách, mã QR, các bước. Máy tính xếp hai cột, điện thoại theo thứ tự trong HTML */
+.checkout.split{grid-template-rows:auto 1fr;row-gap:28px}
+.split .qrbox{grid-column:2;grid-row:1/span 2}
+.split .steps{grid-column:1;grid-row:2;margin-top:0}
 
 /* 7. FAQ */
 .faq{max-width:760px}
@@ -166,6 +172,10 @@ footer b{font-family:var(--display);font-weight:400;font-size:24px}
   .plans{grid-template-columns:1fr}
   .plan.best{order:-1}
   .qrbox{max-width:360px}
+  .checkout.split{grid-template-rows:none}
+  .split .qrbox,.split .steps{grid-column:auto;grid-row:auto}
+  .split .qrbox{width:100%;justify-self:center}
+  .split #save-qr{display:flex;justify-content:center;width:100%;min-height:52px;font-size:17px;background:var(--cta);color:#fff}
   section{padding-block:48px}
   .sticky{display:flex}
 }
