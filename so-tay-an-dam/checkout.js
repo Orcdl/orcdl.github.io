@@ -20,7 +20,14 @@
     return p+crc16(p);
   }
   function phone(){return ($('sdt').value||'').replace(/\D/g,'').slice(0,11)}
-  function content(){var p=phone();return PLANS[plan].code+(p?' '+p:'')}
+  // Kênh khách đến, lấy từ utm_source trên link, ghi vào nội dung chuyển khoản: NNTC TT 09...
+  var SRC=(function(){
+    var m={tiktok:'TT',facebook:'FB',threads:'TH'},v='';
+    try{v=m[(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase()]||''}catch(e){}
+    try{if(v)sessionStorage.setItem('liti_src',v);else v=sessionStorage.getItem('liti_src')||''}catch(e){}
+    return /^(TT|FB|TH)$/.test(v)?v:'';
+  })();
+  function content(){var p=phone();return PLANS[plan].code+(SRC?' '+SRC:'')+(p?' '+p:'')}
   function money(n){return n.toLocaleString('vi-VN').replace(/,/g,'.')+'đ'}
 
   // Vẽ mã QR ra PNG (mỗi ô 16px, viền trắng 4 ô); trả về '' nếu trình duyệt không vẽ được
