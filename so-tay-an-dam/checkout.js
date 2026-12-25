@@ -1,8 +1,8 @@
 (function(){
   var PLANS={
-    andam:{name:'Sổ tay ăn dặm 3 bữa',amount:79000,code:'AN DAM'},
-    combo:{name:'Combo 2 cuốn',amount:99000,code:'COMBO'},
-    nntc:{name:'Ngôn ngữ tích cực với con',amount:49000,code:'NNTC'}
+    andam:{name:'Sổ tay ăn dặm 3 bữa',amount:59000,code:'AN DAM'},
+    combo:{name:'Combo 2 cuốn',amount:109000,code:'COMBO'},
+    nntc:{name:'Ngôn ngữ tích cực với con',amount:79000,code:'NNTC'}
   };
   var BANK_BIN='970415', ACCOUNT='100887872745';
   var plan=document.body.dataset.plan||'andam';
