@@ -22,6 +22,26 @@
        alt:'Bảng thực đơn 7 ngày tuần 1 cho bé 8–9 tháng, mỗi ngày có món sáng, trưa, tối kèm số món và ô đánh dấu đã nấu'},
       {src:'doc-thu/tuan-1-be-10-12-thang.webp',cap:'Phần 5 · Thực đơn tuần 1, bé 10–12 tháng · trang 44 trong sổ. Giỏ đi chợ của tuần ở trang 43. Bản đọc thử chỉ hiện 2 ngày đầu.',
        alt:'Bảng thực đơn 7 ngày tuần 1 cho bé 10–12 tháng: sáng cháo đặc, trưa món tự bốc, tối cơm nát, kèm số món'}
+    ]},
+    sach:{title:'Đọc thử 18 trang',pages:[
+      {src:'doc-thu/trang-01.webp',cap:'Bìa sổ',alt:'Bìa sổ'},
+      {src:'doc-thu/trang-02.webp',cap:'Mục lục · trang 2 trong sổ',alt:'Mục lục · trang 2 trong sổ'},
+      {src:'doc-thu/tra-cuu-sang.webp',cap:'Tra cứu nhanh bữa sáng · trang 3 trong sổ',alt:'Tra cứu nhanh bữa sáng · trang 3 trong sổ'},
+      {src:'doc-thu/trang-04.webp',cap:'Tra cứu nhanh bữa trưa tự bốc · trang 4 trong sổ',alt:'Tra cứu nhanh bữa trưa tự bốc · trang 4 trong sổ'},
+      {src:'doc-thu/trang-05.webp',cap:'Tra cứu nhanh bữa tối · trang 5 trong sổ',alt:'Tra cứu nhanh bữa tối · trang 5 trong sổ'},
+      {src:'doc-thu/trang-06.webp',cap:'Dùng sổ này thế nào · trang 6 trong sổ',alt:'Dùng sổ này thế nào · trang 6 trong sổ'},
+      {src:'doc-thu/blw-va-dut-thia.webp',cap:'Mở đầu · Sổ kết hợp BLW và đút thìa · trang 7 trong sổ',alt:'Mở đầu · Sổ kết hợp BLW và đút thìa · trang 7 trong sổ'},
+      {src:'doc-thu/trang-08.webp',cap:'Phần 1 · Bắt đầu khi nào · trang 11 trong sổ',alt:'Phần 1 · Bắt đầu khi nào · trang 11 trong sổ'},
+      {src:'doc-thu/vai-tro-me-va-be.webp',cap:'Phần 1 · Vai trò của mẹ và của bé · trang 12 trong sổ. Phần còn lại có trong bản đầy đủ.',alt:'Phần 1 · Vai trò của mẹ và của bé · trang 12 trong sổ'},
+      {src:'doc-thu/trang-10.webp',cap:'Phần 2 · Lộ trình tháng 6 và tháng 7 · trang 23 trong sổ. Phần còn lại có trong bản đầy đủ.',alt:'Phần 2 · Lộ trình tháng 6 và tháng 7 · trang 23 trong sổ'},
+      {src:'doc-thu/trang-11.webp',cap:'Phần 3 · Lộ trình tháng 8 và tháng 9 · trang 29 trong sổ. Phần còn lại có trong bản đầy đủ.',alt:'Phần 3 · Lộ trình tháng 8 và tháng 9 · trang 29 trong sổ'},
+      {src:'doc-thu/tuan-1-be-8-9-thang.webp',cap:'Phần 4 · Thực đơn tuần 1, bé 8–9 tháng · trang 36 trong sổ. Phần còn lại có trong bản đầy đủ.',alt:'Phần 4 · Thực đơn tuần 1, bé 8–9 tháng · trang 36 trong sổ'},
+      {src:'doc-thu/tuan-1-be-10-12-thang.webp',cap:'Phần 5 · Thực đơn tuần 1, bé 10–12 tháng · trang 44 trong sổ. Phần còn lại có trong bản đầy đủ.',alt:'Phần 5 · Thực đơn tuần 1, bé 10–12 tháng · trang 44 trong sổ'},
+      {src:'doc-thu/trang-14.webp',cap:'Mở đầu chương Bữa sáng · trang 51 trong sổ',alt:'Mở đầu chương Bữa sáng · trang 51 trong sổ'},
+      {src:'doc-thu/mon-02-chao-ca-hoi.webp',cap:'Bữa sáng · Món 2/121 · trang 54 trong sổ',alt:'Bữa sáng · Món 2/121 · trang 54 trong sổ'},
+      {src:'doc-thu/trang-16.webp',cap:'Bữa trưa · Món 39/121 · trang 93 trong sổ. Phần còn lại có trong bản đầy đủ.',alt:'Bữa trưa · Món 39/121 · trang 93 trong sổ'},
+      {src:'doc-thu/trang-17.webp',cap:'Bữa tối · Món 83/121 · trang 138 trong sổ. Phần còn lại có trong bản đầy đủ.',alt:'Bữa tối · Món 83/121 · trang 138 trong sổ'},
+      {src:'doc-thu/trang-18.webp',cap:'Hết phần đọc thử · Bản đầy đủ có gì',alt:'Hết phần đọc thử · Bản đầy đủ có gì'}
     ]}
   };
 
@@ -63,7 +83,11 @@
 
   function open(key,btn,start){
     deck=DECKS[key]; if(!deck)return;
-    opener=btn; idx=Math.max(0,Math.min(deck.pages.length-1,start||0));
+    // Đang mở khung mà bấm sang tập trang khác thì chỉ thay trang, không mở thêm khung
+    var swap=dlg.open;
+    if(!swap)opener=btn;
+    dlg.querySelectorAll('[data-deck]').forEach(function(b){b.style.display=b.dataset.deck===key?'none':''});
+    idx=Math.max(0,Math.min(deck.pages.length-1,start||0));
     title.textContent=deck.title;
     track.innerHTML='';
     deck.pages.forEach(function(p,i){
@@ -75,6 +99,7 @@
       s.appendChild(im);track.appendChild(s);
     });
     setZoom(false);update();
+    if(swap){track.scrollLeft=idx*track.clientWidth;$('v-close').focus();return}
     dlg.showModal();
     document.documentElement.classList.add('v-open');
     track.scrollLeft=idx*track.clientWidth;
@@ -127,6 +152,7 @@
   track.addEventListener('scroll',function(){
     if(!deck||dlg.classList.contains('zoomed'))return;
     clearTimeout(t);t=setTimeout(function(){
+      if(!deck)return; // khung đã đóng trong lúc chờ
       var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
       if(i!==idx){idx=i;update()}
     },80);

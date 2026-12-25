@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="liti.css?v=2">
+<link rel="stylesheet" href="liti.css?v=3">
 <link rel="stylesheet" href="doc-thu.css">
 </head>
 <body>
@@ -37,7 +37,7 @@
       <div class="chips"><span>Sáng · cháo</span><span>Trưa · món tự bốc</span><span>Tối · cơm nát</span></div>
       <div class="cta-row">
         <a class="btn solid" href="#chon-goi" data-ev="hero_buy">Mua sổ · 79k</a>
-        <a class="btn ghost" href="xem-thu.pdf" target="_blank" rel="noopener" data-ev="hero_sample">Đọc thử 18 trang miễn phí</a>
+        <a class="btn ghost" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="hero_sample">Đọc thử 18 trang miễn phí</a>
       </div>
       <p class="price-line"><b>79.000đ</b> · Mua một lần · File PDF 178 trang</p>
     </div>
@@ -164,7 +164,7 @@
   </div>
   <div class="v-cta">
     <a class="btn solid" href="#chon-goi" id="v-buy" data-ev="viewer_buy">Mua sổ</a>
-    <a class="btn ghost" href="xem-thu.pdf" target="_blank" rel="noopener" data-ev="viewer_sample">Đọc thử 18 trang</a>
+    <a class="btn ghost" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="viewer_sample">Đọc thử 18 trang</a>
   </div>
 </dialog>
 
@@ -173,14 +173,15 @@
     <div class="head">
       <div class="eyebrow">Xem trước vài trang</div>
       <h2>Trang sổ thật, không phải ảnh minh họa</h2>
+      <p>Ba mẹ bấm vào một trang để mở, rồi vuốt ngang để đọc tiếp.</p>
     </div>
     <div class="pages">
-      <figure><img src="t-03.webp" alt="Trang tra cứu nhanh bữa sáng" loading="lazy" width="596" height="843"><figcaption>Tra cứu nhanh 121 món</figcaption></figure>
-      <figure><img src="t-11.webp" alt="Thực đơn 7 ngày tuần 1 cho bé 8–9 tháng" loading="lazy" width="596" height="843"><figcaption>Thực đơn tuần 1 · bé 8–9 tháng</figcaption></figure>
-      <figure><img src="t-12.webp" alt="Thực đơn 7 ngày tuần 1 cho bé 10–12 tháng" loading="lazy" width="596" height="843"><figcaption>Thực đơn tuần 1 · bé 10–12 tháng</figcaption></figure>
-      <figure><img src="t-14.webp" alt="Công thức cháo cá hồi bí đỏ mồng tơi" loading="lazy" width="596" height="843"><figcaption>Công thức món số 2</figcaption></figure>
+      <a href="xem-thu.pdf" data-deck="sach" data-page="3" data-ev="gallery_page_03" aria-haspopup="dialog"><figure><img src="t-03.webp" alt="Trang tra cứu nhanh bữa sáng" loading="lazy" width="596" height="843"><figcaption>Tra cứu nhanh 121 món</figcaption></figure></a>
+      <a href="xem-thu.pdf" data-deck="sach" data-page="12" data-ev="gallery_page_12" aria-haspopup="dialog"><figure><img src="t-11.webp" alt="Thực đơn 7 ngày tuần 1 cho bé 8–9 tháng" loading="lazy" width="596" height="843"><figcaption>Thực đơn tuần 1 · bé 8–9 tháng</figcaption></figure></a>
+      <a href="xem-thu.pdf" data-deck="sach" data-page="13" data-ev="gallery_page_13" aria-haspopup="dialog"><figure><img src="t-12.webp" alt="Thực đơn 7 ngày tuần 1 cho bé 10–12 tháng" loading="lazy" width="596" height="843"><figcaption>Thực đơn tuần 1 · bé 10–12 tháng</figcaption></figure></a>
+      <a href="xem-thu.pdf" data-deck="sach" data-page="15" data-ev="gallery_page_15" aria-haspopup="dialog"><figure><img src="t-14.webp" alt="Công thức cháo cá hồi bí đỏ mồng tơi" loading="lazy" width="596" height="843"><figcaption>Công thức món số 2</figcaption></figure></a>
     </div>
-    <div class="center"><a class="btn ghost" href="xem-thu.pdf" target="_blank" rel="noopener" data-ev="gallery_sample">Mở bản đọc thử 18 trang</a></div>
+    <div class="center"><a class="btn ghost" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="gallery_sample">Mở bản đọc thử 18 trang</a></div>
   </div>
 </section>
 
@@ -311,7 +312,7 @@
 </footer>
 
 <nav class="sticky" id="sticky" aria-label="Đặt mua nhanh">
-  <a class="btn ghost" href="xem-thu.pdf" target="_blank" rel="noopener" data-ev="sticky_sample">Đọc thử</a>
+  <a class="btn ghost" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="sticky_sample">Đọc thử</a>
   <a class="btn solid" href="#chon-goi" data-ev="sticky_buy">Mua sổ · 79k</a>
 </nav>
 
@@ -319,6 +320,6 @@
 
 <script src="qrcode.js" defer></script>
 <script src="checkout.js?v=2" defer></script>
-<script src="doc-thu.js?v=2" defer></script>
+<script src="doc-thu.js?v=3" defer></script>
 </body>
 </html>
