@@ -23,6 +23,17 @@
   function content(){var p=phone();return PLANS[plan].code+(p?' '+p:'')}
   function money(n){return n.toLocaleString('vi-VN').replace(/,/g,'.')+'đ'}
 
+  // Vẽ mã QR ra PNG (mỗi ô 16px, viền trắng 4 ô); trả về '' nếu trình duyệt không vẽ được
+  function png(q){
+    try{
+      var n=q.getModuleCount(),s=16,m=4,c=document.createElement('canvas'),x=c.getContext('2d');
+      c.width=c.height=(n+m*2)*s;
+      x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+      for(var i=0;i<n;i++)for(var j=0;j<n;j++)if(q.isDark(i,j))x.fillRect((j+m)*s,(i+m)*s,s,s);
+      var u=c.toDataURL('image/png');return u.indexOf('data:image/png')===0?u:'';
+    }catch(e){return ''}
+  }
+
   function render(){
     var P=PLANS[plan],nd=content();
     $('sum-name').textContent=P.name; $('sum-amt').textContent=money(P.amount);
@@ -30,9 +41,9 @@
     document.querySelectorAll('.picked button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.plan===plan)});
     if(typeof qrcode!=='function')return; // giữ mã QR tĩnh nếu thư viện chưa tải
     var q=qrcode(0,'M');q.addData(vietqr(P.amount,nd));q.make();
-    var url=q.createDataURL(8,4);
+    var url=png(q)||q.createDataURL(8,4);
     $('qr').innerHTML='<img alt="Mã VietQR '+money(P.amount)+', nội dung '+nd+'" src="'+url+'">';
-    var a=$('save-qr');a.href=url;a.download='QR-LITI-'+P.code.replace(' ','')+'.gif';
+    var a=$('save-qr');a.href=url;a.download='QR-LITI-'+P.code.replace(' ','')+(url.indexOf('data:image/png')===0?'.png':'.gif');
   }
   function choose(p,jump){plan=p;render();track('choose_'+p);if(jump)$('dat-mua').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 
@@ -47,6 +58,21 @@
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy)})});
   $('copy-nd').addEventListener('click',function(){copy(content())});
   document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){track(a.dataset.ev)})});
+
+  // iPhone, iPad: mở bảng chia sẻ để chọn "Lưu hình ảnh" vào thư viện. Máy khác tải thẳng file PNG
+  var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+  $('save-qr').addEventListener('click',function(e){
+    var a=this,f;
+    if(!IOS||!navigator.canShare||!navigator.share||a.href.indexOf('data:image/png')!==0)return;
+    try{
+      var b=atob(a.href.split(',')[1]),u=new Uint8Array(b.length);
+      for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+      f=new File([u],a.download,{type:'image/png'});
+      if(!navigator.canShare({files:[f]}))return;
+    }catch(err){return}
+    e.preventDefault();
+    navigator.share({files:[f]}).catch(function(err){if(err&&err.name!=='AbortError')show('Bấm giữ vào mã QR để lưu ảnh')});
+  });
 
   // Ẩn thanh dính khi đang ở bảng giá hoặc thanh toán
   var sticky=$('sticky');
