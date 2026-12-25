@@ -2,23 +2,31 @@
 <html lang="vi">
 <head>
 <!-- Google Analytics 4 -->
+<script>
+// Trang nằm trong khung nhúng (B12) thường bị trình duyệt chặn cookie, khi đó GA không gửi gì.
+// Nếu đúng là bị chặn thì cho GA ngăn nhớ tạm trong trang: mất khi đóng trang, không lưu vào máy khách.
+(function(){
+  try{
+    if(window.self===window.top)return;
+    document.cookie='liti_thu=1; path=/; Secure; SameSite=Lax';
+    if(document.cookie.indexOf('liti_thu=1')>-1){document.cookie='liti_thu=; path=/; max-age=0; Secure; SameSite=Lax';return}
+    var ngan={};
+    Object.defineProperty(document,'cookie',{configurable:true,
+      get:function(){return Object.keys(ngan).map(function(k){return k+'='+ngan[k]}).join('; ')},
+      set:function(v){
+        v=String(v);var p=v.split(';')[0],i=p.indexOf('='),k=p.slice(0,i).trim();
+        if(i<1)return;
+        if(/expires=Thu, 01 Jan 1970|max-age=0/i.test(v))delete ngan[k];else ngan[k]=p.slice(i+1).trim();
+      }});
+  }catch(e){}
+})();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VT80K0V0V9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  // Khi trang nằm trong khung nhúng (B12), trình duyệt chặn cookie của GA nên phải tự cấp mã khách
-  (function(){
-    var o={},f=true;
-    try{f=window.self!==window.top}catch(e){}
-    if(f){
-      var k='liti_cid',id;
-      try{id=localStorage.getItem(k)}catch(e){}
-      if(!id){id=Math.floor(Math.random()*2147483647)+'.'+Math.floor(Date.now()/1000);try{localStorage.setItem(k,id)}catch(e){}}
-      o={client_storage:'none',client_id:id};
-    }
-    gtag('config', 'G-VT80K0V0V9', o);
-  })();
+  gtag('config', 'G-VT80K0V0V9');
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
