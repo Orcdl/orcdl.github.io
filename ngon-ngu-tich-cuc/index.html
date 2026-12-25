@@ -22,7 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../so-tay-an-dam/liti.css">
+<link rel="stylesheet" href="../so-tay-an-dam/liti.css?v=2">
+<link rel="stylesheet" href="../so-tay-an-dam/doc-thu.css">
 <style>
 /* Bìa dựng bằng CSS khi chưa có ảnh bìa */
 .bookcover{justify-self:center;width:100%;max-width:320px;aspect-ratio:596/843;border-radius:6px;background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 50px -22px rgba(46,38,35,.55);transform:rotate(-2deg);display:flex;flex-direction:column;justify-content:space-between;padding:28px 24px;position:relative;overflow:hidden}
@@ -48,6 +49,7 @@
 @media (max-width:860px){.chapters,.swap{grid-template-columns:1fr}.bookcover{max-width:260px}}
 @media (max-width:420px){.chapters li{grid-template-columns:1fr;gap:2px}}
 @media (prefers-reduced-motion:reduce){.bookcover{transform:none}}
+.pages a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body data-plan="nntc">
@@ -61,7 +63,7 @@
       <div class="chips"><span>Lắng nghe</span><span>Cảm xúc</span><span>Hành vi</span><span>Tự tin</span></div>
       <div class="cta-row">
         <a class="btn solid" href="#chon-goi" data-ev="nntc_hero_buy">Đặt mua · 49k</a>
-        <a class="btn ghost" href="https://drive.google.com/file/d/1n0WKFySxbBVEzQJWLjayT9NelRPjdGTj/view?usp=sharing" target="_blank" rel="noopener" data-ev="nntc_sample">Đọc thử miễn phí</a>
+        <a class="btn ghost" href="doc-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="nntc_sample">Đọc thử miễn phí</a>
       </div>
       <p class="price-line"><b>49.000đ</b> · Mua một lần · File PDF · Cho ba mẹ có con từ 0 đến 17 tuổi</p>
     </div>
@@ -115,6 +117,24 @@
       <li><div><h3>Kế hoạch luyện tập 7 ngày</h3><p>Mỗi ngày một việc nhỏ.</p></div></li>
       <li><div><h3>Thẻ câu nói in nhanh</h3><p>In ra, dán ở chỗ hay cần.</p></div></li>
     </ol>
+  </div>
+</section>
+
+<!-- Đọc thử ngay trên trang -->
+<section style="padding-top:0" id="doc-thu">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Đọc thử ngay tại đây</div>
+      <h2>Trọn chương 1 và chương 2</h2>
+      <p>Ba mẹ bấm vào một trang để mở, rồi vuốt ngang để đọc tiếp.</p>
+    </div>
+    <div class="pages">
+      <a href="doc-thu.pdf" data-deck="sach" data-page="1" data-ev="nntc_page_01" aria-haspopup="dialog"><figure><img src="doc-thu/nho-01.webp" alt="Bìa ebook Ngôn ngữ tích cực với con" loading="lazy" width="596" height="843"><figcaption>Bìa sách</figcaption></figure></a>
+      <a href="doc-thu.pdf" data-deck="sach" data-page="6" data-ev="nntc_page_06" aria-haspopup="dialog"><figure><img src="doc-thu/nho-06.webp" alt="Trang đầu chương 1: nguyên lý cơ bản của ngôn ngữ tích cực" loading="lazy" width="596" height="843"><figcaption>Chương 1 · Nguyên lý cơ bản</figcaption></figure></a>
+      <a href="doc-thu.pdf" data-deck="sach" data-page="9" data-ev="nntc_page_09" aria-haspopup="dialog"><figure><img src="doc-thu/nho-09.webp" alt="Trang đầu chương 2: cách lắng nghe con một cách có ý thức" loading="lazy" width="596" height="843"><figcaption>Chương 2 · Lắng nghe con</figcaption></figure></a>
+      <a href="doc-thu.pdf" data-deck="sach" data-page="14" data-ev="nntc_page_14" aria-haspopup="dialog"><figure><img src="doc-thu/nho-14.webp" alt="Trang bảng đổi câu, nửa dưới làm mờ" loading="lazy" width="596" height="843"><figcaption>Chương 7 · Bảng đổi câu</figcaption></figure></a>
+    </div>
+    <div class="center"><a class="btn ghost" href="doc-thu.pdf" data-deck="sach" data-ev="nntc_gallery_sample" aria-haspopup="dialog">Mở bản đọc thử</a></div>
   </div>
 </section>
 
@@ -245,12 +265,30 @@
   </div>
 </section>
 
+<dialog class="viewer" id="viewer" aria-labelledby="v-title">
+  <div class="v-bar">
+    <div><h2 id="v-title"></h2><p class="v-count" id="v-count" aria-live="polite"></p></div>
+    <button class="v-x" type="button" id="v-close" aria-label="Đóng">&times;</button>
+  </div>
+  <div class="v-track" id="v-track" tabindex="0" aria-label="Trang sách, vuốt ngang để chuyển trang"></div>
+  <p class="v-cap" id="v-cap"></p>
+  <div class="v-nav">
+    <button class="v-btn" type="button" id="v-prev">Trước</button>
+    <button class="v-btn" type="button" id="v-zoom" aria-pressed="false">Phóng to</button>
+    <button class="v-btn" type="button" id="v-next">Tiếp</button>
+  </div>
+  <div class="v-cta">
+    <a class="btn solid" href="#chon-goi" id="v-buy" data-ev="nntc_viewer_buy">Mua sách · 49k</a>
+    <a class="btn ghost" href="doc-thu.pdf" target="_blank" rel="noopener" data-ev="nntc_viewer_sample">Mở file PDF</a>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap"><b>LITI</b><span>Fanpage: <a href="https://www.facebook.com/liticungconkhonlon" target="_blank" rel="noopener">LITI Cùng con khôn lớn</a> · Zalo <a href="https://zalo.me/0387566754" target="_blank" rel="noopener">0387 566 754</a></span></div>
 </footer>
 
 <nav class="sticky" id="sticky" aria-label="Đặt mua nhanh">
-  <a class="btn ghost" href="https://drive.google.com/file/d/1n0WKFySxbBVEzQJWLjayT9NelRPjdGTj/view?usp=sharing" target="_blank" rel="noopener" data-ev="sticky_sample">Đọc thử</a>
+  <a class="btn ghost" href="doc-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="sticky_sample">Đọc thử</a>
   <a class="btn solid" href="#chon-goi" data-ev="sticky_buy">Đặt mua · 49k</a>
 </nav>
 
@@ -258,5 +296,24 @@
 
 <script src="../so-tay-an-dam/qrcode.js" defer></script>
 <script src="../so-tay-an-dam/checkout.js?v=2" defer></script>
+<script>
+window.LITI_DOC_THU={pdf:'doc-thu.pdf',decks:{sach:{title:'Ngôn ngữ tích cực với con',pages:[
+    {src:'doc-thu/01.webp',cap:'Bìa sách',alt:'Bìa sách, trang 1 trong sách'},
+    {src:'doc-thu/02.webp',cap:'Thông tin ấn phẩm · trang 2 trong sách',alt:'Thông tin ấn phẩm, trang 2 trong sách'},
+    {src:'doc-thu/03.webp',cap:'Lời mở đầu · trang 3 trong sách',alt:'Lời mở đầu, trang 3 trong sách'},
+    {src:'doc-thu/04.webp',cap:'Mục lục · trang 4 trong sách',alt:'Mục lục, trang 4 trong sách'},
+    {src:'doc-thu/05.webp',cap:'Mục lục (tiếp) · trang 5 trong sách',alt:'Mục lục (tiếp), trang 5 trong sách'},
+    {src:'doc-thu/06.webp',cap:'Chương 1 · Nguyên lý cơ bản của ngôn ngữ tích cực · trang 6 trong sách',alt:'Chương 1 · Nguyên lý cơ bản của ngôn ngữ tích cực, trang 6 trong sách'},
+    {src:'doc-thu/07.webp',cap:'Chương 1 · Nguyên lý cơ bản của ngôn ngữ tích cực · trang 7 trong sách',alt:'Chương 1 · Nguyên lý cơ bản của ngôn ngữ tích cực, trang 7 trong sách'},
+    {src:'doc-thu/08.webp',cap:'Chương 1 · Nguyên lý cơ bản của ngôn ngữ tích cực · trang 8 trong sách',alt:'Chương 1 · Nguyên lý cơ bản của ngôn ngữ tích cực, trang 8 trong sách'},
+    {src:'doc-thu/09.webp',cap:'Chương 2 · Cách lắng nghe con một cách có ý thức · trang 9 trong sách',alt:'Chương 2 · Cách lắng nghe con một cách có ý thức, trang 9 trong sách'},
+    {src:'doc-thu/10.webp',cap:'Chương 2 · Cách lắng nghe con một cách có ý thức · trang 10 trong sách',alt:'Chương 2 · Cách lắng nghe con một cách có ý thức, trang 10 trong sách'},
+    {src:'doc-thu/11.webp',cap:'Chương 2 · Cách lắng nghe con một cách có ý thức · trang 11 trong sách',alt:'Chương 2 · Cách lắng nghe con một cách có ý thức, trang 11 trong sách'},
+    {src:'doc-thu/12.webp',cap:'Chương 5 · Câu nói theo từng độ tuổi · trang 17 trong sách. Phần còn lại có trong bản đầy đủ.',alt:'Chương 5 · Câu nói theo từng độ tuổi, trang 17 trong sách'},
+    {src:'doc-thu/13.webp',cap:'Chương 6 · Ngân hàng câu nói theo tình huống · trang 25 trong sách. Phần còn lại có trong bản đầy đủ.',alt:'Chương 6 · Ngân hàng câu nói theo tình huống, trang 25 trong sách'},
+    {src:'doc-thu/14.webp',cap:'Chương 7 · Bảng đổi câu tiêu cực sang câu xây dựng · trang 28 trong sách. Phần còn lại có trong bản đầy đủ.',alt:'Chương 7 · Bảng đổi câu tiêu cực sang câu xây dựng, trang 28 trong sách'}
+]}}};
+</script>
+<script src="../so-tay-an-dam/doc-thu.js?v=2" defer></script>
 </body>
 </html>

@@ -1,7 +1,10 @@
 // Đọc thử theo câu hỏi: bấm thẻ, mở đúng trang sổ trong khung xem ngay trên trang.
 // Ảnh trong khung chỉ tải khi mở. Đóng bằng nút ×, phím Esc, bấm ra ngoài hoặc nút Back.
 (function(){
-  var DECKS={
+  // Trang khác dùng chung khung này thì khai báo window.LITI_DOC_THU={decks:{...},pdf:'...'} trước khi tải file
+  var CFG=window.LITI_DOC_THU||{};
+  var PDF=CFG.pdf||'xem-thu.pdf';
+  var DECKS=CFG.decks||{
     sang:{title:'Sáng nay con ăn gì?',pages:[
       {src:'doc-thu/tra-cuu-sang.webp',cap:'Tra cứu nhanh bữa sáng · trang 3 trong sổ',
        alt:'Trang tra cứu nhanh bữa sáng: danh sách 37 món sáng, mỗi món có số thứ tự, tên món và số trang'},
@@ -26,7 +29,7 @@
   var dlg=$('viewer');
   if(!dlg||typeof dlg.showModal!=='function'){
     // Trình duyệt quá cũ: thẻ mở luôn bản đọc thử PDF
-    document.querySelectorAll('.ask').forEach(function(b){b.addEventListener('click',function(){window.open('xem-thu.pdf','_blank')})});
+    document.querySelectorAll('button[data-deck]').forEach(function(b){b.addEventListener('click',function(){window.open(PDF,'_blank')})});
     return;
   }
   var track=$('v-track'),title=$('v-title'),count=$('v-count'),cap=$('v-cap');
@@ -58,23 +61,23 @@
     track.scrollTo({left:i*track.clientWidth,behavior:smooth()});
   }
 
-  function open(key,btn){
+  function open(key,btn,start){
     deck=DECKS[key]; if(!deck)return;
-    opener=btn; idx=0;
+    opener=btn; idx=Math.max(0,Math.min(deck.pages.length-1,start||0));
     title.textContent=deck.title;
     track.innerHTML='';
     deck.pages.forEach(function(p,i){
       var s=document.createElement('div');s.className='v-slide';
       s.setAttribute('role','group');s.setAttribute('aria-roledescription','trang');
       s.setAttribute('aria-label','Trang '+(i+1)+' trên '+deck.pages.length);
-      var im=new Image();im.alt=p.alt;im.width=1192;im.height=1685;im.decoding='async';im.src=p.src;
+      var im=new Image();im.alt=p.alt;im.width=1192;im.height=1685;im.decoding='async';if(Math.abs(i-idx)>1)im.loading='lazy';im.src=p.src;
       im.addEventListener('dblclick',function(){setZoom(!dlg.classList.contains('zoomed'))});
       s.appendChild(im);track.appendChild(s);
     });
     setZoom(false);update();
     dlg.showModal();
     document.documentElement.classList.add('v-open');
-    track.scrollLeft=0;
+    track.scrollLeft=idx*track.clientWidth;
     // Không để trình duyệt tự kéo trang về chỗ cũ khi lùi lịch sử lúc đóng khung
     try{history.scrollRestoration='manual';history.pushState({litiViewer:1},'')}catch(e){}
     $('v-close').focus();
@@ -94,8 +97,11 @@
     try{history.scrollRestoration='auto'}catch(e){}
   }
 
-  document.querySelectorAll('.ask[data-deck]').forEach(function(b){
-    b.addEventListener('click',function(){open(b.dataset.deck,b)});
+  document.querySelectorAll('[data-deck]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return; // vẫn cho mở PDF ở thẻ mới
+      e.preventDefault();open(b.dataset.deck,b,(+b.dataset.page||1)-1);
+    });
   });
   window.addEventListener('popstate',function(){if(dlg.open)finishClose()});
   dlg.addEventListener('cancel',function(e){e.preventDefault();requestClose()});
