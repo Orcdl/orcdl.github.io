@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tạp hóa thiên nhiên · Đồ uống nhà làm, giao chiều nội thành Đà Lạt</title>
-<meta name="description" content="Sữa hạt nấu tươi, cold brew và cốt dâu nhà làm tại Đà Lạt. Nấu theo đơn, giao chiều 14h–17h nội thành. Freeship từ 7 chai cùng ngày giao.">
+<meta name="description" content="Ginger shot ép lạnh, sữa hạt nấu tươi, cold brew và cốt dâu nhà làm tại Đà Lạt. Làm theo đơn, giao chiều 14h–17h nội thành. Freeship từ 7 chai cùng ngày giao.">
 <meta name="theme-color" content="#1E2F3A">
 <meta name="format-detection" content="telephone=no">
 
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Tạp hóa thiên nhiên">
 <meta property="og:title" content="Tạp hóa thiên nhiên · Đồ uống nhà làm Đà Lạt">
-<meta property="og:description" content="Sữa hạt nấu tươi, cold brew và cốt dâu. Nấu theo đơn, giao chiều nội thành Đà Lạt.">
+<meta property="og:description" content="Ginger shot ép lạnh, sữa hạt nấu tươi, cold brew và cốt dâu. Làm theo đơn, giao chiều nội thành Đà Lạt.">
 <meta property="og:url" content="https://orcdl.github.io/">
 <meta property="og:image" content="https://orcdl.github.io/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -273,6 +273,10 @@ button[disabled]{cursor:not-allowed}
 .pack--poster{padding-top:0}
 .gs .pack-wrap:has(.pack--poster){order:-1}
 .pack__poster{display:block;flex:none;max-width:none;width:calc(100% + 44px);height:auto;margin:0 -22px;aspect-ratio:1;object-fit:cover}
+.shot.is-out .shot__img img,.shot.is-out .shot__tag,.shot.is-out .shot__price,.pack-wrap.is-out .pack__poster,.pack-wrap.is-out .pack__save{opacity:.45;filter:grayscale(.5)}
+.shot.is-out .shot__no{background:var(--color-ink)}
+.shot.is-out{border-color:var(--color-ink-3)}
+.is-out .btn:disabled{opacity:.6;cursor:not-allowed}
 .notice svg{flex:none}
 .menu{padding:32px 0 0;display:flex;flex-direction:column}
 .menu__row{display:flex;gap:12px;align-items:flex-start;padding:14px var(--page-x)}
@@ -689,7 +693,7 @@ button[disabled]{cursor:not-allowed}
       </div>
     </div>
     <div class="hero__figure">
-      <img src="img/gs-banner-6-vi.jpg" alt="Ginger shot ép lạnh chai 30ml, 6 vị tươi nguyên chất" width="1600" height="900" fetchpriority="high">
+      <img src="img/gs-banner-2-vi.jpg" alt="Ginger shot ép lạnh chai 30ml, hai vị vàng cam và cam đậm" width="1600" height="900" fetchpriority="high">
     </div>
   </section>
 
@@ -874,7 +878,7 @@ const CONFIG = {
   // Muốn tắt sớm thì đặt until: '' . Gói tuần giữ giá gạch ngang gốc (listPrice), nhãn tiết kiệm tự tính lại.
   PROMO: {
     label: 'Giá mở bán',
-    until: '2026-12-12',
+    until: '',                           // đang tắt: 55.000đ đã là giá thường
     prices: { 'hanh-nhan': 55000, 'gao-rang': 55000, 'bi-do': 55000, 'goi-tuan': 150000 },   // gói = 3 × 55.000đ − 15.000đ
   },
 
@@ -910,6 +914,7 @@ const CONFIG = {
      rule : 'cookday' = chỉ giao đúng ngày nấu, chốt 10h sáng ngày nấu
             'sameday' = giao mọi ngày, chốt 10h sáng cùng ngày
             'nextday' = giao mọi ngày, đặt trước 1 ngày
+     soldOut : true = tạm hết: món vẫn hiện nhưng mờ đi, khóa nút Thêm. Xóa chữ soldOut: true là bán lại.
      bottles : số chai tính cho freeship (mỗi 1 đơn vị)
      cookDay : 0 = Chủ nhật, 1 = thứ hai ... 6 = thứ bảy
      tier : bậc giá. { type:'all', min:4, price:25000 } = từ 4 chai thì mọi chai 25.000đ
@@ -918,32 +923,32 @@ const CONFIG = {
   PRODUCTS: [
     // Nhóm A · Sữa hạt
     { id: 'hanh-nhan', type: 'nut', rule: 'cookday', cookDay: 1, name: 'Hạnh nhân – gạo rang',
-      desc: 'Bùi béo hạnh nhân, thơm mộc mạc gạo rang.', unit: 'Chai 500ml', price: 65000, bottles: 1, img: 'sua-hanh-nhan.png' },
+      desc: 'Bùi béo hạnh nhân, thơm mộc mạc gạo rang.', unit: 'Chai 500ml', price: 55000, bottles: 1, img: 'sua-hanh-nhan.png' },
     { id: 'gao-rang', type: 'nut', rule: 'cookday', cookDay: 3, name: 'Gạo rang – đậu phộng – mè đen',
-      desc: 'Béo bùi đậm đà, thơm mộc mạc gạo rang.', unit: 'Chai 500ml', price: 65000, bottles: 1, img: 'sua-gao-rang.png' },
+      desc: 'Béo bùi đậm đà, thơm mộc mạc gạo rang.', unit: 'Chai 500ml', price: 55000, bottles: 1, img: 'sua-gao-rang.png' },
     { id: 'bi-do', type: 'nut', rule: 'cookday', cookDay: 5, name: 'Bí đỏ – hạt điều – đậu phộng',
-      desc: 'Ngọt thanh bí đỏ, béo mượt như kem hạt điều, thơm bùi đậu phộng.', unit: 'Chai 500ml', price: 65000, bottles: 1, img: 'sua-bi-do.png' },
+      desc: 'Ngọt thanh bí đỏ, béo mượt như kem hạt điều, thơm bùi đậu phộng.', unit: 'Chai 500ml', price: 55000, bottles: 1, img: 'sua-bi-do.png' },
     { id: 'goi-tuan', type: 'pack', name: 'Gói cả tuần', desc: '3 vị, mỗi vị giao đúng ngày nấu',
-      items: ['hanh-nhan', 'gao-rang', 'bi-do'], price: 185000, listPrice: 195000, tag: 'Tiết kiệm 10k', bottles: 1, img: 'chai-pet-tay.png' },
+      items: ['hanh-nhan', 'gao-rang', 'bi-do'], price: 150000, listPrice: 165000, tag: 'Tiết kiệm 15k', bottles: 1, img: 'chai-pet-tay.png' },
 
     // Nhóm D · Ginger shot (ép lạnh buổi sáng, đặt trước giờ chốt là giao chiều cùng ngày)
     // Thứ tự đi theo màu, giống hàng chai trong ảnh combo: đỏ → cam → vàng cam → vàng → vàng kem → xanh.
     // img: ảnh thẻ 4:3 (cắt từ poster) · thumb: ảnh vuông nhỏ cho bảng chọn và giỏ hàng · hue: màu điểm nhấn của vị
-    { id: 'gs-do', type: 'ginger', rule: 'sameday', name: 'Red shot · vị đỏ', label: 'Ngọt dịu, đậm đà', hue: '#9B1C31',
+    { id: 'gs-do', soldOut: true, type: 'ginger', rule: 'sameday', name: 'Red shot · vị đỏ', label: 'Ngọt dịu, đậm đà', hue: '#9B1C31',
       desc: 'Gừng, nghệ, cà rốt, củ dền và cam tươi. Ngọt dịu, đậm đà, ấm nồng tự nhiên.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-red.jpg', thumb: 'gs-red-thumb.jpg' },
     { id: 'gs-cam', type: 'ginger', rule: 'sameday', name: 'Orange shot · vị cam đậm', label: 'Chua thơm đậm', hue: '#D9561C',
       desc: 'Cà rốt, chanh dây, gừng và nghệ tươi. Chua thơm đậm, hậu ấm tự nhiên.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-orange.jpg', thumb: 'gs-orange-thumb.jpg' },
     { id: 'gs-golden', type: 'ginger', rule: 'sameday', name: 'Golden shot · vị vàng cam', label: 'Vị cổ điển', hue: '#C97A0A',
       desc: 'Táo đỏ, cam tươi, gừng, nghệ và tiêu đen. Vị cổ điển, dễ gần, ngọt dịu ấm bụng.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-golden.jpg', thumb: 'gs-golden-thumb.jpg' },
-    { id: 'gs-vang', type: 'ginger', rule: 'sameday', name: 'Yellow shot · vị vàng', label: 'Hợp người mới uống', hue: '#B08A00',
+    { id: 'gs-vang', soldOut: true, type: 'ginger', rule: 'sameday', name: 'Yellow shot · vị vàng', label: 'Hợp người mới uống', hue: '#B08A00',
       desc: 'Gừng, dứa, chanh, bạc hà, cam và tiêu đen. Chua ngọt dịu, the mát, dễ uống.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-yellow.jpg', thumb: 'gs-yellow-thumb.jpg' },
-    { id: 'gs-kem', type: 'ginger', rule: 'sameday', name: 'Cream shot · vị vàng kem', label: 'Ngọt thanh, êm', hue: '#9A7B3F',
+    { id: 'gs-kem', soldOut: true, type: 'ginger', rule: 'sameday', name: 'Cream shot · vị vàng kem', label: 'Ngọt thanh, êm', hue: '#9A7B3F',
       desc: 'Lê tươi, gừng và cốt quế. Ngọt thanh, êm cổ họng.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-cream.jpg', thumb: 'gs-cream-thumb.jpg' },
-    { id: 'gs-xanh', type: 'ginger', rule: 'sameday', name: 'Green shot · vị xanh', label: 'Ít ngọt', hue: '#3F7A2A',
+    { id: 'gs-xanh', soldOut: true, type: 'ginger', rule: 'sameday', name: 'Green shot · vị xanh', label: 'Ít ngọt', hue: '#3F7A2A',
       desc: 'Gừng, cần tây, dưa leo, táo xanh và nghệ tươi. Thanh mát, ít ngọt, sảng khoái.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-green.jpg', thumb: 'gs-green-thumb.jpg' },
-    { id: 'gs-set-3', type: 'gingerset', rule: 'sameday', name: 'Set 3 vị', kicker: 'thử vị', desc: 'Mỗi vị 1 chai: Đỏ, Vàng, Xanh',
+    { id: 'gs-set-3', soldOut: true, type: 'gingerset', rule: 'sameday', name: 'Set 3 vị', kicker: 'thử vị', desc: 'Mỗi vị 1 chai: Đỏ, Vàng, Xanh',
       items: [['gs-do', 1], ['gs-vang', 1], ['gs-xanh', 1]], unit: '3 chai 30ml', price: 59000, listPrice: 66000, bottles: 3, img: 'gs-bo-3.jpg' },
-    { id: 'gs-set-6', type: 'gingerset', rule: 'sameday', name: 'Combo 6 vị', kicker: 'đủ cả 6 vị', desc: 'Mỗi vị 1 chai, kèm freeship nội thành Đà Lạt',
+    { id: 'gs-set-6', soldOut: true, type: 'gingerset', rule: 'sameday', name: 'Combo 6 vị', kicker: 'đủ cả 6 vị', desc: 'Mỗi vị 1 chai, kèm freeship nội thành Đà Lạt',
       items: [['gs-do', 1], ['gs-cam', 1], ['gs-golden', 1], ['gs-vang', 1], ['gs-kem', 1], ['gs-xanh', 1]], unit: '6 chai 30ml', price: 109000, listPrice: 132000, bottles: 6, freeship: true, img: 'gs-combo-6.jpg', poster: 'gs-combo-6.jpg' },
 
     // Nhóm C · Cold brew & combo
@@ -985,8 +990,8 @@ const packShipText = p => `Giao ${p.items.length} ngày, tặng ship 1 ngày, ${
 const FAQ = [
   // Ginger shot (tab đầu trang nên hỏi đáp ginger shot đứng trước)
   { q: 'Ginger shot là gì, uống thế nào?', a: 'Ginger shot là một chai nhỏ 30ml gừng tươi ép lạnh cùng rau củ quả, uống một hơi là hết. Lắc đều rồi uống vào buổi sáng. Dạ dày nhạy cảm thì uống sau bữa ăn nhẹ.' },
-  { q: 'Ginger shot có cay không? Mới uống nên chọn vị nào?', a: 'Gừng tươi nên vị nào cũng có độ cay ấm. Mới uống thì chọn Yellow shot (dứa, cam, bạc hà, chua ngọt the mát) hoặc Cream shot (lê, quế, ngọt thanh). Thích ít ngọt thì Green shot, thích đậm vị thì Orange shot. Chưa biết chọn gì thì lấy Combo 6 vị để thử đủ cả.' },
-  { q: 'Ginger shot có thêm đường không? Sao vẫn có vị ngọt?', a: 'Không thêm đường, không pha nước, không chất bảo quản. Vị ngọt đến từ trái cây và củ quả ép cùng, như cam, táo, dứa, lê, cà rốt, củ dền.' },
+  { q: 'Ginger shot có cay không? Mới uống nên chọn vị nào?', a: 'Gừng tươi nên vị nào cũng có độ cay ấm. Mới uống thì chọn Golden shot (táo, cam, ngọt dịu, dễ gần). Thích chua và đậm vị thì chọn Orange shot (cà rốt, chanh dây). Dịp này shop chỉ ép hai vị này, bốn vị còn lại đang tạm hết và sẽ mở lại sau.' },
+  { q: 'Ginger shot có thêm đường không? Sao vẫn có vị ngọt?', a: 'Không thêm đường, không pha nước, không chất bảo quản. Vị ngọt đến từ trái cây và củ quả ép cùng, như cam, táo, cà rốt, chanh dây.' },
   { q: 'Đặt ginger shot khi nào thì được giao?', get a() { return `Ginger shot ép mỗi sáng. Đặt trước ${cutoffLabel()} sáng là giao chiều cùng ngày, ${CONFIG.DELIVERY_WINDOW}. Đặt sau giờ đó thì sớm nhất là chiều hôm sau. Bạn chọn được ngày giao khi thêm vào giỏ.`; } },
   { q: 'Ginger shot bị lắng hoặc tách lớp có sao không?', a: 'Không sao. Gừng, nghệ và thịt quả lắng xuống đáy chai là tự nhiên. Lắc đều trước khi uống là được.' },
   { q: 'Trẻ em, người mang thai uống ginger shot được không?', a: 'Ginger shot khá cay và đậm nên không dành cho trẻ nhỏ. Nếu đang mang thai, cho con bú hoặc dùng thuốc thường xuyên, bạn hỏi ý bác sĩ trước khi uống mỗi ngày nhé.' },
@@ -996,7 +1001,8 @@ const FAQ = [
   { q: 'Trẻ em uống cold brew được không?', a: 'Cold brew có caffeine, không dành cho trẻ em.' },
   { q: 'Sao hàng giao bằng chai nhựa?', a: 'Sữa hạt, cold brew và cốt dâu giao bằng chai nhựa PET để tiện vận chuyển. Ginger shot đựng chai thủy tinh 30ml.' },
   { q: 'Phí ship tính thế nào?', get a() { return CONFIG.SHIP_ZONES.map(z => `${z.name}: ${z.fee == null ? 'shop báo riêng' : money(z.fee)}`).join('. ') + `. Khoảng cách tính từ ${CONFIG.SHIP_FROM}, mỗi ngày giao tính ship 1 lần. Gói cả tuần được tặng ship 1 ngày.`; } },
-  { q: 'Khi nào được freeship?', a: FREESHIP_TEXT + '. Combo 6 vị ginger shot được freeship luôn.' },
+  { q: 'Khi nào được freeship?', a: FREESHIP_TEXT + '.' },
+  { q: 'Mình đi du lịch, giao tới khách sạn hay homestay được không?', get a() { return `Được, shop giao tới khách sạn, homestay trong nội thành Đà Lạt, khung giờ ${CONFIG.DELIVERY_WINDOW}. Ở phần địa chỉ, bạn ghi tên chỗ ở và cách nhận (gửi lễ tân hay gọi bạn). Cold brew và cốt dâu cần đặt trước 1 ngày, sữa hạt giao đúng ngày nấu, nên bạn chọn ngày giao trước khi rời Đà Lạt nhé.`; } },
 ];
 const STEPS = [
   { icon: '●', tag: '30ml', t: 'Cốt dâu và đá', d: 'Cho 30ml cốt dâu vào ly, thêm đá.' },
@@ -1369,41 +1375,43 @@ function renderColdbrew() {
 }
 
 function renderGinger() {
-  const shots = byType('ginger'), sets = byType('gingerset');
-  const cards = shots.map((p, i) => `<article class="shot" style="--hue:${p.hue || 'var(--color-gung)'}">
-      <div class="shot__img"><img src="${imgSrc(p.img)}" alt="${esc(p.name)}: ${esc(p.desc)}" width="1200" height="900" loading="${i < 2 ? 'eager' : 'lazy'}"><span class="shot__no">${String(i + 1).padStart(2, '0')}</span></div>
+  const inStockFirst = (a, b) => !!a.soldOut - !!b.soldOut;   // món đang bán xếp trước, món tạm hết xếp sau
+  const shots = byType('ginger').sort(inStockFirst), sets = byType('gingerset').sort(inStockFirst);
+  const onSale = shots.filter(p => !p.soldOut).length;
+  const cards = shots.map((p, i) => `<article class="shot${p.soldOut ? ' is-out' : ''}" style="--hue:${p.hue || 'var(--color-gung)'}">
+      <div class="shot__img"><img src="${imgSrc(p.img)}" alt="${esc(p.name)}: ${esc(p.desc)}" width="1200" height="900" loading="${i < 2 ? 'eager' : 'lazy'}"><span class="shot__no">${p.soldOut ? 'Tạm hết' : String(i + 1).padStart(2, '0')}</span></div>
       <div class="shot__body">
         <span class="shot__tag">${esc(p.label)}</span>
         <h3 class="shot__name">${esc(p.name)}</h3>
         <p class="shot__desc">${esc(p.desc)}</p>
         <div class="shot__buy">
           <div class="shot__price">${money(p.price)}<small> / ${esc(p.unitShort)}</small></div>
-          <button class="btn btn--outline-gung btn--sm" type="button" data-action="add" data-id="${p.id}" aria-label="Thêm ${esc(p.name)}">Thêm</button>
+          <button class="btn btn--outline-gung btn--sm" type="button" data-action="add" data-id="${p.id}"${p.soldOut ? ' disabled' : ''} aria-label="${p.soldOut ? 'Tạm hết' : 'Thêm'} ${esc(p.name)}">${p.soldOut ? 'Tạm hết' : 'Thêm'}</button>
         </div>
       </div>
     </article>`).join('');
-  const setCards = sets.map(p => `<div class="pack-wrap"><div class="pack${p.poster ? ' pack--poster' : ''}">
+  const setCards = sets.map(p => `<div class="pack-wrap${p.soldOut ? ' is-out' : ''}"><div class="pack${p.poster ? ' pack--poster' : ''}">
       ${p.poster ? `<img class="pack__poster" src="${imgSrc(p.poster)}" alt="${esc(p.name)} ${money(p.price)}, freeship nội thành Đà Lạt" width="1200" height="1200" loading="lazy">` : ''}
       <div class="pack__top"><div class="pack__kicker">${esc(p.kicker)}</div>${p.listPrice ? `<span class="pack__save">Tiết kiệm ${moneyK(p.listPrice - p.price)}</span>` : ''}</div>
       <div class="pack__title"><div class="pack__name">${esc(p.name)}</div><div class="pack__lead">${esc(p.desc)}</div></div>
       <div class="pack__list">${p.items.map(([id, n]) => `<div><b>${n} ×</b><span>${esc(prod(id).name)}</span></div>`).join('')}</div>
       <div class="pack__buy">
         <div class="pack__prices">${p.listPrice ? `<div class="pack__old">${money(p.listPrice)}</div>` : ''}<div class="pack__price">${money(p.price)}</div></div>
-        <button class="btn btn--paper" type="button" data-action="add" data-id="${p.id}" aria-label="Thêm ${esc(p.name)}">Thêm set</button>
+        <button class="btn btn--paper" type="button" data-action="add" data-id="${p.id}"${p.soldOut ? ' disabled' : ''} aria-label="${p.soldOut ? 'Tạm hết' : 'Thêm'} ${esc(p.name)}">${p.soldOut ? 'Tạm hết' : 'Thêm set'}</button>
       </div>
     </div></div>`).join('');
   const first = shots[0];
   $('#tab-ginger').innerHTML = `
     <section class="sec nuts__head">
       <div><div class="kicker kicker--sm kicker--gung">Ép lạnh mỗi sáng · Đà Lạt</div><h2>Ginger shot, ${lower(countWord(shots.length))} vị</h2></div>
-      <div class="nuts__sub">${first ? `${esc(first.unit)} · ${money(first.price)} · ` : ''}ngăn mát 3–4 ngày</div>
+      <div class="nuts__sub">${first ? `${esc(first.unit)} · ${money(first.price)} · ` : ''}ngăn mát 3–4 ngày${onSale < shots.length ? ` · đang có ${lower(countWord(onSale))} vị` : ''}</div>
     </section>
     <section class="sec gs-intro">
       <p>Gừng sẻ tươi ép lạnh cùng rau củ quả, ép từng mẻ nhỏ mỗi sáng. Không thêm đường, không pha nước, không chất bảo quản.</p>
       <div class="notice notice--gung">${ICON_CLOCK(18, 1.8)}Đặt trước ${cutoffLabel()} sáng – ép xong giao chiều cùng ngày ${CONFIG.DELIVERY_WINDOW}</div>
     </section>
     <div class="shots">${cards}</div>
-    <div class="duo${sets.length > 1 ? '' : ' duo--single'}">${setCards}</div>
+    ${sets.length ? `<div class="duo${sets.length > 1 ? '' : ' duo--single'}">${setCards}</div>` : ''}
     <section class="sec why">
       <h2>Cách uống</h2>
       <div class="why__list">${GINGER_TIPS.map((t, i) => `<div class="why__item"><span class="why__n">${i + 1}</span><div class="why__t">${esc(t)}</div></div>`).join('')}</div>

@@ -105,7 +105,7 @@ Quy tắc khi sửa: giá viết liền, không dấu chấm (`65000`, không vi
 Tìm tên món, sửa số sau `price:`.
 
 ```js
-{ id: 'bi-do', ... name: 'Bí đỏ – hạt điều – đậu phộng', ... price: 65000, bottles: 1, ... },
+{ id: 'bi-do', ... name: 'Bí đỏ – hạt điều – đậu phộng', ... price: 55000, bottles: 1, ... },
 ```
 
 Giá theo bậc nằm ở `tier`:
@@ -119,14 +119,16 @@ price: 39000, tier: { type: 'pack', size: 4, price: 145000 },
 ```
 
 Phụ phí Moka: `MOKA_FEE: { '500ml': 20000, '1L': 35000 }`.
-Gói tuần: `price: 185000, listPrice: 195000, tag: 'Tiết kiệm 10k'`.
+Gói tuần: `price: 150000, listPrice: 165000, tag: 'Tiết kiệm 15k'`.
+
+Báo tạm hết một món ginger shot (vẫn hiện, mờ đi, khóa nút): thêm `soldOut: true,` ngay sau `id`. Bán lại thì xóa chữ đó đi. Từ 26/12/2026 đang tạm hết 4 vị ginger shot (Red, Yellow, Cream, Green), Set 3 vị và Combo 6 vị. Khi mở lại đủ vị, đổi ảnh đầu trang từ `gs-banner-2-vi.jpg` về `gs-banner-6-vi.jpg` và sửa lại câu hỏi đáp về chọn vị, freeship.
 
 ### Giá mở bán (giảm giá có hạn)
 
 ```js
 PROMO: {
   label: 'Giá mở bán',
-  until: '2026-12-12',
+  until: '',   // đang tắt; ví dụ '2026-12-12' là hết ngày 12/12
   prices: { 'hanh-nhan': 55000, 'gao-rang': 55000, 'bi-do': 55000, 'goi-tuan': 150000 },
 },
 ```
@@ -134,7 +136,7 @@ PROMO: {
 - Đơn đặt đến hết ngày `until` (giờ Việt Nam) được giá trong `prices`; giá thường trong danh sách sản phẩm hiện gạch ngang bên cạnh. Qua ngày đó web tự về giá thường, không cần sửa gì.
 - Tính theo **ngày khách đặt**, không theo ngày giao: đặt ngày 12/12 cho ngày giao 14/12 vẫn được giá mở bán.
 - Muốn tắt sớm: đổi thành `until: ''`. Muốn kéo dài: đổi ngày.
-- Gói tuần: giá mở bán 150.000đ (3 × 55.000đ rồi giảm thêm 15.000đ), vẫn gạch ngang giá gốc 195.000đ, nhãn tự đổi thành "Tiết kiệm 45k". Hết đợt thì về 185.000đ và "Tiết kiệm 10k" như cũ.
+- Từ 26/12/2026, 55.000đ/chai và gói tuần 150.000đ là giá thường. Khi mở đợt giảm mới, nhớ sửa các số trong `prices` thấp hơn giá thường.
 
 ### Hết hạt Moka
 
