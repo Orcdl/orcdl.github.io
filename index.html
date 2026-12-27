@@ -1205,7 +1205,7 @@ function renderStatic() {
   $('#announce').hidden = !promo;
   $$('[data-phone]').forEach(el => { el.textContent = CONFIG.PHONE_DISPLAY; });
   $$('[data-phone-link]').forEach(el => { el.href = 'tel:' + CONFIG.PHONE; });
-  $$('[data-fb-link]').forEach(el => { el.href = 'https://' + CONFIG.FACEBOOK; el.textContent = CONFIG.FACEBOOK; });
+  $$('[data-fb-link]').forEach(el => { el.href = 'https://www.' + CONFIG.FACEBOOK; el.textContent = CONFIG.FACEBOOK; });
   $('#zalo-btn').href = 'https://zalo.me/' + CONFIG.PHONE;
   renderFaq();
   renderSua();
