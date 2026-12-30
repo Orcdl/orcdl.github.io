@@ -149,7 +149,7 @@ Có lại thì đổi thành `true`.
 ### Đổi số chai để được freeship
 
 ```js
-FREESHIP_MIN_BOTTLES: 7,   // từ 7 chai cùng ngày giao thì freeship
+FREESHIP_MIN_BOTTLES: 6,   // từ 6 chai cùng ngày giao thì freeship
 ```
 
 Đổi thành `6` nếu muốn từ 6 chai. Dòng thông báo đầu trang, câu hỏi đáp và thước đo trong giỏ tự đổi theo.
