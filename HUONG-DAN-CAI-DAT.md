@@ -42,7 +42,7 @@ Bạn đã có sẵn kho `Orcdl/orcdl.github.io`, địa chỉ web là **https:/
 5. Chờ 1 đến 2 phút rồi mở https://orcdl.github.io trên điện thoại để xem.
 
 Lưu ý:
-- File `index.html` mới sẽ **thay trang chủ COOL BREW hiện tại**. Trang cũ vẫn còn nguyên ở https://orcdl.github.io/coldbrew.html.
+- File `index.html` mới sẽ **thay trang chủ COOL BREW hiện tại**. Trang cũ https://orcdl.github.io/coldbrew.html tự chuyển khách về tab Cold brew của trang chính, vì giá trong đó đã cũ. Nội dung cũ vẫn nằm trong file; muốn mở lại thì xóa 3 dòng ngay dưới ghi chú ở đầu `coldbrew.html`.
 - Nếu sau này dùng tên miền khác, mở `index.html`, tìm `og:url` và `og:image` ở đầu file rồi đổi `https://orcdl.github.io` thành địa chỉ mới, để link chia sẻ lên Facebook/Zalo vẫn hiện ảnh.
 - Facebook hay nhớ ảnh cũ của link. Muốn làm mới: mở https://developers.facebook.com/tools/debug, dán link web, bấm **Scrape Again**.
 
@@ -163,7 +163,7 @@ Trong giỏ hàng khách bắt buộc chọn khu vực giao. Web cộng phí shi
 ```js
 SHIP_FROM: 'trung tâm Đà Lạt',
 SHIP_ZONES: [
-  { id: 'z1', name: 'Đến 3 km',   fee: 15000, areas: 'Phường 1, 2, 6, ...' },
+  { id: 'z1', name: 'Đến 3 km',   fee: 15000, freeFrom: 250000, areas: 'Phường 1, 2, 6, ...' },
   { id: 'z2', name: '3–5 km',     fee: 25000, areas: 'Hồ Xuân Hương, phường 3, ...' },
   ...
   { id: 'z5', name: 'Trên 10 km', fee: null,  areas: 'Thái Phiên, Trại Mát, Xuân Thọ, Tà Nung' },
@@ -172,6 +172,7 @@ SHIP_ZONES: [
 
 - Gói cả tuần giao 3 ngày nên được **tặng ship 1 ngày** (ngày muộn nhất trong gói còn phải tính ship), 2 ngày còn lại tính theo khu vực. Email ngày được tặng ghi `Phí ship: Tặng ship (gói cả tuần)`.
 - Đổi phí: sửa số sau `fee:`. `fee: null` nghĩa là shop báo phí riêng, web không cộng vào tổng và ghi rõ "chưa gồm phí ship".
+- Freeship theo tiền: `freeFrom: 250000` nghĩa là khu vực đó được freeship khi tiền hàng của một ngày giao từ 250.000đ, dù chưa đủ số chai. Gói cả tuần chia đều tiền cho 3 ngày giao. Muốn tắt thì xóa `freeFrom`, muốn áp dụng cho khu khác thì thêm vào dòng của khu đó.
 - Đổi tên khu vực khách nhìn thấy: sửa `name:` và `areas:`.
 - Thêm hoặc bớt khu vực: copy hoặc xóa nguyên một dòng, `id` phải khác nhau.
 - `SHIP_FROM` là điểm xuất phát hiện cho khách xem dưới danh sách khu vực và trong mục Hỏi đáp. Đang ghi chung là trung tâm Đà Lạt; số km thật được tính từ nhà của shop.
@@ -218,13 +219,30 @@ Copy nguyên một dòng món cùng nhóm, dán xuống ngay dưới, rồi sử
 ```
 
 - `type` quyết định món hiện ở đâu: `nut` (sữa hạt), `daily` (món mỗi ngày), `coldbrew` (menu cold brew), `syrup` (cốt dâu), `ginger` (ginger shot lẻ), `gingerset` (set ginger shot, kèm `items:` liệt kê từng vị và số chai).
-- `rule` quyết định ngày giao: `cookday` (chỉ ngày nấu), `sameday` (đặt trước 10h, giao trong ngày), `nextday` (đặt trước 1 ngày).
+- `rule` quyết định ngày giao: `cookday` (chỉ ngày nấu, chốt 10h sáng hôm trước ngày nấu), `sameday` (đặt trước 10h, giao trong ngày), `nextday` (chốt 10h sáng hôm trước, giao chiều hôm sau).
 - Món có cold brew thêm `needsBean: true`. Combo cho chọn Moka thêm `moka: '500ml'` hoặc `moka: '1L'`.
 - Ảnh: bỏ file ảnh vào thư mục `img/`, ghi đúng tên file ở `img:`. Nhớ tải cả ảnh lên GitHub.
 
 ### Ginger shot
 
-Tab Ginger shot có 6 vị, xếp theo màu như hàng chai trong ảnh combo: `gs-do` (Red), `gs-cam` (Orange), `gs-golden` (Golden), `gs-vang` (Yellow), `gs-kem` (Cream), `gs-xanh` (Green), cùng giá 22.000đ/chai 30ml. Có 2 set: `gs-set-3` (Set 3 vị: Đỏ, Vàng, Xanh, 59.000đ) và `gs-set-6` (Combo 6 vị, mỗi vị 1 chai, 109.000đ, freeship). Cả 8 món dùng `rule: 'sameday'`: đặt trước giờ chốt đơn, giao chiều cùng ngày. Mỗi vị có `img` (ảnh thẻ 4:3 cắt từ poster, `img/gs-<màu>.jpg`), `thumb` (ảnh vuông nhỏ cho bảng chọn và giỏ hàng) và `hue` (màu viền, nhãn, số thứ tự). Combo có thêm `poster` (`img/gs-combo-6.jpg`); ảnh này in sẵn giá 109.000đ, nên đổi giá combo thì thay cả ảnh. Đổi giá set thì sửa cả `price:` (giá bán) và `listPrice:` (giá gạch, bằng tổng giá lẻ); số "Tiết kiệm" tự tính. Mẹo uống nằm ở `GINGER_TIPS`.
+Tab Ginger shot có 6 vị, xếp theo màu như hàng chai trong ảnh combo: `gs-do` (Red), `gs-cam` (Orange), `gs-golden` (Golden), `gs-vang` (Yellow), `gs-kem` (Cream), `gs-xanh` (Green), cùng giá 22.000đ/chai 30ml. Có 2 set: `gs-set-3` (Set 3 vị: Đỏ, Vàng, Xanh, 59.000đ) và `gs-set-6` (Combo 6 vị, mỗi vị 1 chai, 109.000đ, freeship). Cả 8 món dùng `rule: 'nextday'`: chốt 10h sáng hôm trước, ép sáng hôm giao, giao chiều. Muốn cho đặt trong ngày thì đổi thành `rule: 'sameday'`. Mỗi vị có `img` (ảnh thẻ 4:3 cắt từ poster, `img/gs-<màu>.jpg`), `thumb` (ảnh vuông nhỏ cho bảng chọn và giỏ hàng) và `hue` (màu viền, nhãn, số thứ tự). Combo có thêm `poster` (`img/gs-combo-6.jpg`); ảnh này in sẵn giá 109.000đ, nên đổi giá combo thì thay cả ảnh. Đổi giá set thì sửa cả `price:` (giá bán) và `listPrice:` (giá gạch, bằng tổng giá lẻ); số "Tiết kiệm" tự tính. Mẹo uống nằm ở `GINGER_TIPS`.
+
+### Hàng sẵn hôm nay (Google Sheet)
+
+Hôm nào có hàng làm sẵn, bạn ghi vào Google Sheet là trang tự hiện dải **"Sẵn hôm nay · giao liền"** ở đầu trang. Khách bấm **Mua** thì đơn ghi ngày giao là hôm nay, email có chữ **GIAO LIỀN** ở tiêu đề để bạn thấy ngay.
+
+**Làm một lần:**
+
+1. Tạo một Google Sheet mới, dòng đầu ghi 4 cột: `id` · `ten` · `ngay` · `ghi_chu`.
+2. Liệt kê sẵn các món hay có hàng, mỗi món một dòng. Cột `id` lấy đúng `id` trong code (ví dụ `bi-do`, `gs-vang`, `cold-brew-thuan`). Không nhớ `id` thì để trống và ghi đúng tên món ở cột `ten`.
+3. Vào **Tệp → Chia sẻ → Công bố lên web**, chọn trang tính đó, định dạng **Giá trị được phân tách bằng dấu phẩy (.csv)**, bấm **Công bố**, copy link.
+4. Dán link vào `INSTOCK_CSV: '...'` trong `CONFIG`, rồi đưa `index.html` lên GitHub.
+
+**Mỗi ngày:** gõ ngày hôm nay (ví dụ `9/12`) vào cột `ngay` của món đang có sẵn. Ngày cũ tự hết hiệu lực, không cần xóa. Cột `ghi_chu` (không bắt buộc) hiện dưới tên món, ví dụ "Mẻ sáng nay".
+
+- Sheet sửa xong mất khoảng 5 phút để Google cập nhật bản công bố. Trang đang mở tự đọc lại mỗi 10 phút.
+- Sau `INSTOCK_UNTIL_HOUR` (đang là 19h) dải tự ẩn.
+- Web không trừ số lượng, nên khi có đơn hàng sẵn bạn nhắn khách xác nhận còn hàng rồi mới giao.
 
 ### Thay ảnh sản phẩm
 

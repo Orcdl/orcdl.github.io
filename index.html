@@ -155,6 +155,27 @@ button[disabled]{cursor:not-allowed}
 .cartbtn{min-width:44px;height:44px;border-radius:var(--radius-sm);border:1px solid var(--color-line);background:var(--color-surface);display:flex;align-items:center;justify-content:center;gap:8px;position:relative;color:var(--color-ink)}
 .cartbtn__label{display:none}
 .cartbtn__badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 4px;border-radius:var(--radius-round);background:var(--color-dau);color:#fff;font:700 11px/20px var(--font-body);text-align:center}
+.today{padding:4px var(--page-x) 16px}
+.today__box{border:1px solid var(--color-ink);background:var(--color-surface);padding:16px;display:flex;flex-direction:column;gap:14px}
+.today__head{display:flex;flex-direction:column;gap:4px}
+.today__kicker{display:flex;align-items:center;gap:8px;font:700 var(--fs-meta)/1.3 var(--font-body);letter-spacing:var(--tracking-sign);text-transform:uppercase;color:var(--color-sua)}
+.today__dot{width:8px;height:8px;border-radius:var(--radius-round);background:var(--color-sua);animation:today-pulse 1.6s ease-in-out infinite}
+@keyframes today-pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.today__dot{animation:none}}
+.today__title{margin:0;font:800 var(--fs-h3)/1.2 var(--font-heading)}
+.today__sub{margin:0;font:400 var(--fs-small)/1.5 var(--font-body);color:var(--color-ink-2)}
+.today__list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 2px;scroll-padding:0 16px;scrollbar-width:none}
+.today__list::-webkit-scrollbar{display:none}
+.today__item{flex:0 0 auto;width:min(272px,78vw);scroll-snap-align:start;display:flex;align-items:center;gap:10px;background:var(--color-paper);border:1px solid var(--color-line);padding:8px}
+.today__img{width:60px;height:60px;flex:none;object-fit:cover;background:var(--color-white);border:1px solid var(--color-line)}
+.today__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.today__name{font:600 var(--fs-body-sm)/1.3 var(--font-body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.today__meta{font:400 var(--fs-meta)/1.3 var(--font-body);color:var(--color-ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.today__price{font:700 var(--fs-body-sm)/1.3 var(--font-body);color:var(--color-dau)}
+.today__btn{flex:none;padding:0 14px}
+.nowbox{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--color-sua);background:var(--color-sua-tint);color:var(--color-sua)}
+.nowbox b{font:700 var(--fs-body-sm)/1.3 var(--font-body)}
+.nowbox span{font:400 var(--fs-meta)/1.4 var(--font-body);color:var(--color-ink-2)}
 .hero{padding:8px var(--page-x) 24px;display:flex;flex-direction:column;gap:16px}
 .hero__text{display:flex;flex-direction:column;gap:16px}
 .hero h1{font:700 var(--fs-h1)/1.15 var(--font-heading);text-wrap:pretty}
@@ -175,7 +196,8 @@ button[disabled]{cursor:not-allowed}
 .sec{padding:48px var(--page-x) 0;display:flex;flex-direction:column;gap:16px}
 .sec h2{font:800 var(--fs-h2)/1.2 var(--font-heading)}
 .schedule{padding-top:40px}
-.schedule__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.schedule__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.schedule__head h2{white-space:nowrap}
 .schedule__head h2{font-size:24px}
 .schedule__lead{display:none}
 .cutoff{display:flex;align-items:center;gap:6px;font:500 var(--fs-small)/1.25 var(--font-body);color:var(--color-sua)}
@@ -538,6 +560,10 @@ button[disabled]{cursor:not-allowed}
 
 /* ===== Máy tính (theo bản Desktop 1280px) ===== */
 @media (min-width:960px){
+  .today{padding-top:24px;padding-bottom:8px}
+  .today__box{flex-direction:row;align-items:center;gap:32px;padding:20px 24px}
+  .today__head{flex:0 0 240px}
+  .today__list{flex:1;margin:0;padding:0;scroll-padding:0}
   :root{--page-x:80px;--page-max:1280px}
   .announce{font-size:13px;padding:12px}
   .topbar{padding:20px var(--page-x);border-bottom:1px solid var(--color-ink)}
@@ -682,6 +708,8 @@ button[disabled]{cursor:not-allowed}
       </button>
     </div>
   </header>
+
+  <section class="today" id="today" aria-label="Sẵn hôm nay" hidden></section>
 
   <section class="hero" id="hero">
     <div class="hero__text">
@@ -858,15 +886,21 @@ const CONFIG = {
   CUTOFF_MINUTE: 0,
   DELIVERY_WINDOW: '14h–17h',
 
+  // Hàng sẵn hôm nay: link CSV của Google Sheet (Tệp → Chia sẻ → Công bố lên web → định dạng CSV). Để '' là tắt.
+  // Sheet có các cột: id | ten | ngay | ghi_chu. Dòng nào có "ngay" là hôm nay thì món đó hiện ở dải "Sẵn hôm nay".
+  INSTOCK_CSV: '',
+  INSTOCK_UNTIL_HOUR: 19,              // sau 19h dải "Sẵn hôm nay" tự ẩn
+
   DAYS_SELECTABLE: 7,                  // số ngày cho chọn (cold brew, cốt dâu)
   NUT_WEEKS_SELECTABLE: 3,             // sữa hạt: ngày nấu gần nhất + 2 tuần kế tiếp
 
   FREESHIP_MIN_BOTTLES: 6,             // từ 6 chai cùng ngày giao thì freeship
   // Phí ship theo khu vực, tính 1 lần cho mỗi ngày giao chưa đủ chai freeship.
   // fee: null = shop báo phí riêng khi xác nhận đơn (web không cộng vào tổng).
+  // freeFrom: tiền hàng của một ngày giao từ mức này thì freeship, dù chưa đủ số chai. Bỏ freeFrom là khu đó chỉ tính theo chai.
   SHIP_FROM: 'trung tâm Đà Lạt',
   SHIP_ZONES: [
-    { id: 'z1', name: 'Đến 3 km',   fee: 15000, areas: 'Phường 1, 2, 6, gần hết phường 4 và 5, đầu phường 7, khu Đại học Đà Lạt' },
+    { id: 'z1', name: 'Đến 3 km',   fee: 15000, freeFrom: 250000, areas: 'Phường 1, 2, 6, gần hết phường 4 và 5, đầu phường 7, khu Đại học Đà Lạt' },
     { id: 'z2', name: '3–5 km',     fee: 25000, areas: 'Hồ Xuân Hương, phường 3, Ga Đà Lạt và Yersin, Thánh Mẫu, Thung lũng Tình Yêu' },
     { id: 'z3', name: '5–7 km',     fee: 35000, areas: 'Phường 9, Hùng Vương, Vạn Thành, Măng Lin' },
     { id: 'z4', name: '7–10 km',    fee: 45000, areas: 'Hồ Than Thở, Lạc Dương' },
@@ -911,9 +945,9 @@ const CONFIG = {
      type : 'nut' (sữa hạt) | 'pack' (gói tuần) | 'daily' (món mỗi ngày) | 'coldbrew' | 'syrup' (cốt dâu)
             | 'ginger' (ginger shot lẻ) | 'gingerset' (set ginger shot)
      freeship : true = có món này trong ngày giao là ngày đó freeship, không cần đủ số chai
-     rule : 'cookday' = chỉ giao đúng ngày nấu, chốt 10h sáng ngày nấu
+     rule : 'cookday' = chỉ giao đúng ngày nấu, chốt 10h sáng hôm trước ngày nấu
             'sameday' = giao mọi ngày, chốt 10h sáng cùng ngày
-            'nextday' = giao mọi ngày, đặt trước 1 ngày
+            'nextday' = giao mọi ngày, chốt 10h sáng hôm trước
      soldOut : true = tạm hết: món vẫn hiện nhưng mờ đi, khóa nút Thêm. Xóa chữ soldOut: true là bán lại.
      bottles : số chai tính cho freeship (mỗi 1 đơn vị)
      cookDay : 0 = Chủ nhật, 1 = thứ hai ... 6 = thứ bảy
@@ -931,26 +965,26 @@ const CONFIG = {
     { id: 'goi-tuan', type: 'pack', name: 'Gói cả tuần', desc: '3 vị, mỗi vị giao đúng ngày nấu',
       items: ['hanh-nhan', 'gao-rang', 'bi-do'], price: 150000, listPrice: 165000, tag: 'Tiết kiệm 15k', bottles: 1, img: 'chai-pet-tay.png' },
 
-    // Nhóm D · Ginger shot (ép lạnh buổi sáng, đặt trước giờ chốt là giao chiều cùng ngày)
+    // Nhóm D · Ginger shot (chốt 10h sáng hôm trước, ép lạnh sáng hôm giao, giao chiều)
     // Thứ tự đi theo màu, giống hàng chai trong ảnh combo: đỏ → cam → vàng cam → vàng → vàng kem → xanh.
     // img: ảnh thẻ 4:3 (cắt từ poster) · thumb: ảnh vuông nhỏ cho bảng chọn và giỏ hàng · hue: màu điểm nhấn của vị
-    { id: 'gs-do', soldOut: true, type: 'ginger', rule: 'sameday', name: 'Red shot · vị đỏ', label: 'Ngọt dịu, đậm đà', hue: '#9B1C31',
+    { id: 'gs-do', soldOut: true, type: 'ginger', rule: 'nextday', name: 'Red shot · vị đỏ', label: 'Ngọt dịu, đậm đà', hue: '#9B1C31',
       desc: 'Gừng, nghệ, cà rốt, củ dền và cam tươi. Ngọt dịu, đậm đà, ấm nồng tự nhiên.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-red.jpg', thumb: 'gs-red-thumb.jpg' },
-    { id: 'gs-cam', type: 'ginger', rule: 'sameday', name: 'Orange shot · vị cam đậm', label: 'Chua thơm đậm', hue: '#D9561C',
+    { id: 'gs-cam', type: 'ginger', rule: 'nextday', name: 'Orange shot · vị cam đậm', label: 'Chua thơm đậm', hue: '#D9561C',
       desc: 'Cà rốt, chanh dây, gừng, nghệ và tiêu đen. Chua thơm đậm, hậu ấm tự nhiên.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 23000, bottles: 1, img: 'gs-orange.jpg', thumb: 'gs-orange-thumb.jpg' },
-    { id: 'gs-golden', type: 'ginger', rule: 'sameday', name: 'Golden shot · vị vàng cam', label: 'Vị cổ điển', hue: '#C97A0A',
+    { id: 'gs-golden', type: 'ginger', rule: 'nextday', name: 'Golden shot · vị vàng cam', label: 'Vị cổ điển', hue: '#C97A0A',
       desc: 'Táo đỏ, cam tươi, gừng, nghệ và tiêu đen. Vị cổ điển, dễ gần, ngọt dịu ấm bụng.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 23000, bottles: 1, img: 'gs-golden.jpg', thumb: 'gs-golden-thumb.jpg' },
-    { id: 'gs-vang', soldOut: true, type: 'ginger', rule: 'sameday', name: 'Yellow shot · vị vàng', label: 'Hợp người mới uống', hue: '#B08A00',
+    { id: 'gs-vang', soldOut: true, type: 'ginger', rule: 'nextday', name: 'Yellow shot · vị vàng', label: 'Hợp người mới uống', hue: '#B08A00',
       desc: 'Gừng, dứa, chanh, bạc hà, cam và tiêu đen. Chua ngọt dịu, the mát, dễ uống.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-yellow.jpg', thumb: 'gs-yellow-thumb.jpg' },
-    { id: 'gs-kem', soldOut: true, type: 'ginger', rule: 'sameday', name: 'Cream shot · vị vàng kem', label: 'Ngọt thanh, êm', hue: '#9A7B3F',
+    { id: 'gs-kem', soldOut: true, type: 'ginger', rule: 'nextday', name: 'Cream shot · vị vàng kem', label: 'Ngọt thanh, êm', hue: '#9A7B3F',
       desc: 'Lê tươi, gừng và cốt quế. Ngọt thanh, êm cổ họng.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-cream.jpg', thumb: 'gs-cream-thumb.jpg' },
-    { id: 'gs-xanh', soldOut: true, type: 'ginger', rule: 'sameday', name: 'Green shot · vị xanh', label: 'Ít ngọt', hue: '#3F7A2A',
+    { id: 'gs-xanh', soldOut: true, type: 'ginger', rule: 'nextday', name: 'Green shot · vị xanh', label: 'Ít ngọt', hue: '#3F7A2A',
       desc: 'Gừng, cần tây, dưa leo, táo xanh và nghệ tươi. Thanh mát, ít ngọt, sảng khoái.', unit: 'Chai thủy tinh 30ml', unitShort: 'Chai 30ml', price: 22000, bottles: 1, img: 'gs-green.jpg', thumb: 'gs-green-thumb.jpg' },
-    { id: 'gs-set-2', type: 'gingerset', rule: 'sameday', name: 'Combo 2 vị', kicker: 'hai vị đang có', desc: 'Mỗi vị 3 chai: Cam đậm, Vàng cam',
+    { id: 'gs-set-2', type: 'gingerset', rule: 'nextday', name: 'Combo 2 vị', kicker: 'hai vị đang có', desc: 'Mỗi vị 3 chai: Cam đậm, Vàng cam',
       items: [['gs-cam', 3], ['gs-golden', 3]], unit: '6 chai 30ml', price: 125000, listPrice: 138000, bottles: 6, img: 'gs-banner-2-vi.jpg' },
-    { id: 'gs-set-3', soldOut: true, type: 'gingerset', rule: 'sameday', name: 'Set 3 vị', kicker: 'thử vị', desc: 'Mỗi vị 1 chai: Đỏ, Vàng, Xanh',
+    { id: 'gs-set-3', soldOut: true, type: 'gingerset', rule: 'nextday', name: 'Set 3 vị', kicker: 'thử vị', desc: 'Mỗi vị 1 chai: Đỏ, Vàng, Xanh',
       items: [['gs-do', 1], ['gs-vang', 1], ['gs-xanh', 1]], unit: '3 chai 30ml', price: 59000, listPrice: 66000, bottles: 3, img: 'gs-bo-3.jpg' },
-    { id: 'gs-set-6', soldOut: true, type: 'gingerset', rule: 'sameday', name: 'Combo 6 vị', kicker: 'đủ cả 6 vị', desc: 'Mỗi vị 1 chai, kèm freeship nội thành Đà Lạt',
+    { id: 'gs-set-6', soldOut: true, type: 'gingerset', rule: 'nextday', name: 'Combo 6 vị', kicker: 'đủ cả 6 vị', desc: 'Mỗi vị 1 chai, kèm freeship nội thành Đà Lạt',
       items: [['gs-do', 1], ['gs-cam', 1], ['gs-golden', 1], ['gs-vang', 1], ['gs-kem', 1], ['gs-xanh', 1]], unit: '6 chai 30ml', price: 109000, listPrice: 134000, bottles: 6, freeship: true, img: 'gs-combo-6.jpg', poster: 'gs-combo-6.jpg' },
 
     // Nhóm C · Cold brew & combo
@@ -960,7 +994,7 @@ const CONFIG = {
     { id: 'combo-mini', type: 'coldbrew', rule: 'nextday', name: 'Combo Mini',
       desc: 'Cold brew 500ml + cốt dâu 100ml', price: 99000, bottles: 2, needsBean: true, moka: '500ml', img: 'coldbrew-ly.png' },
     { id: 'combo-dau-dam', type: 'coldbrew', rule: 'nextday', name: 'Combo Dâu Đậm',
-      desc: 'Cold brew 500ml + cốt dâu 250ml, nhiều dâu, pha được nhiều kiểu', price: 159000, bottles: 2, needsBean: true, moka: '500ml', img: 'coldbrew-ly.png' },
+      desc: 'Cold brew 500ml + cốt dâu 250ml, nhiều dâu, pha được nhiều kiểu', price: 125000, bottles: 2, needsBean: true, moka: '500ml', img: 'coldbrew-ly.png' },
     { id: 'combo-nha', type: 'coldbrew', rule: 'nextday', name: 'Combo Nhà',
       desc: 'Cold brew 1L + cốt dâu 330ml', sub: '~24k/ly', sheetNote: 'khoảng 24k/ly', tag: 'GỢI Ý', featured: true,
       price: 179000, bottles: 2, needsBean: true, moka: '1L', img: 'coldbrew-ly.png' },
@@ -994,7 +1028,7 @@ const FAQ = [
   { q: 'Ginger shot là gì, uống thế nào?', a: 'Ginger shot là một chai nhỏ 30ml gừng tươi ép lạnh cùng rau củ quả, uống một hơi là hết. Lắc đều rồi uống vào buổi sáng. Dạ dày nhạy cảm thì uống sau bữa ăn nhẹ.' },
   { q: 'Ginger shot có cay không? Mới uống nên chọn vị nào?', a: 'Gừng tươi nên vị nào cũng có độ cay ấm. Mới uống thì chọn Golden shot (táo, cam, ngọt dịu, dễ gần). Thích chua và đậm vị thì chọn Orange shot (cà rốt, chanh dây). Dịp này shop chỉ ép hai vị này, bốn vị còn lại đang tạm hết và sẽ mở lại sau.' },
   { q: 'Ginger shot có thêm đường không? Sao vẫn có vị ngọt?', a: 'Không thêm đường, không pha nước, không chất bảo quản. Vị ngọt đến từ trái cây và củ quả ép cùng, như cam, táo, cà rốt, chanh dây.' },
-  { q: 'Đặt ginger shot khi nào thì được giao?', get a() { return `Ginger shot ép mỗi sáng. Đặt trước ${cutoffLabel()} sáng là giao chiều cùng ngày, ${CONFIG.DELIVERY_WINDOW}. Đặt sau giờ đó thì sớm nhất là chiều hôm sau. Bạn chọn được ngày giao khi thêm vào giỏ.`; } },
+  { q: 'Đặt ginger shot khi nào thì được giao?', get a() { return `Ginger shot ép mỗi sáng. Đặt trước ${cutoffLabel()} sáng hôm nay là giao chiều hôm sau, ${CONFIG.DELIVERY_WINDOW}. Đặt sau giờ đó thì lùi thêm một ngày. Bạn chọn được ngày giao khi thêm vào giỏ.`; } },
   { q: 'Ginger shot bị lắng hoặc tách lớp có sao không?', a: 'Không sao. Gừng, nghệ và thịt quả lắng xuống đáy chai là tự nhiên. Lắc đều trước khi uống là được.' },
   { q: 'Trẻ em, người mang thai uống ginger shot được không?', a: 'Ginger shot khá cay và đậm nên không dành cho trẻ nhỏ. Nếu đang mang thai, cho con bú hoặc dùng thuốc thường xuyên, bạn hỏi ý bác sĩ trước khi uống mỗi ngày nhé.' },
   { q: 'Bảo quản từng loại thế nào?', a: 'Sữa hạt: tủ lạnh, dùng trong 3 ngày. Cold brew: giữ ngăn mát. Cốt dâu: ngăn mát, dùng trong 2 tuần. Ginger shot: ngăn mát, ngon nhất trong 3–4 ngày kể từ lúc ép.' },
@@ -1003,7 +1037,7 @@ const FAQ = [
   { q: 'Trẻ em uống cold brew được không?', a: 'Cold brew có caffeine, không dành cho trẻ em.' },
   { q: 'Sao hàng giao bằng chai nhựa?', a: 'Sữa hạt, cold brew và cốt dâu giao bằng chai nhựa PET để tiện vận chuyển. Ginger shot đựng chai thủy tinh 30ml.' },
   { q: 'Phí ship tính thế nào?', get a() { return CONFIG.SHIP_ZONES.map(z => `${z.name}: ${z.fee == null ? 'shop báo riêng' : money(z.fee)}`).join('. ') + `. Khoảng cách tính từ ${CONFIG.SHIP_FROM}, mỗi ngày giao tính ship 1 lần. Gói cả tuần được tặng ship 1 ngày.`; } },
-  { q: 'Khi nào được freeship?', a: FREESHIP_TEXT + '.' },
+  { q: 'Khi nào được freeship?', get a() { return FREESHIP_TEXT + '.' + CONFIG.SHIP_ZONES.filter(z => z.freeFrom).map(z => ` Khu vực ${z.name.toLowerCase()}: tiền hàng từ ${money(z.freeFrom)} cùng ngày giao cũng được freeship.`).join(''); } },
   { q: 'Mình đi du lịch, giao tới khách sạn hay homestay được không?', get a() { return `Được, shop giao tới khách sạn, homestay trong nội thành Đà Lạt, khung giờ ${CONFIG.DELIVERY_WINDOW}. Ở phần địa chỉ, bạn ghi tên chỗ ở và cách nhận (gửi lễ tân hay gọi bạn). Cold brew và cốt dâu cần đặt trước 1 ngày, sữa hạt giao đúng ngày nấu, nên bạn chọn ngày giao trước khi rời Đà Lạt nhé.`; } },
 ];
 const STEPS = [
@@ -1060,13 +1094,14 @@ const dayShort = iso => `${DOW_SHORT[dowOf(iso)]} ${dm(iso)}`;          // T6 9/
 function datesFor(p) {
   const now = vnNow(), open = beforeCutoff(now), out = [];
   if (p.rule === 'cookday') {
+    // Đặt trước 1 ngày, chốt 10h sáng hôm trước ngày nấu
     let diff = (p.cookDay - dowOf(now.iso) + 7) % 7;
-    if (diff === 0 && !open) diff = 7;
+    while (diff < (open ? 1 : 2)) diff += 7;
     for (let i = 0; i < CONFIG.NUT_WEEKS_SELECTABLE; i++) {
       out.push({ iso: addDays(now.iso, diff + 7 * i), label: i === 0 ? 'Gần nhất' : i === 1 ? 'Tuần sau' : `${i} tuần sau` });
     }
   } else {
-    const start = p.rule === 'sameday' && open ? 0 : 1;
+    const start = p.rule === 'sameday' ? (open ? 0 : 1) : (open ? 1 : 2);   // nextday: chốt 10h sáng hôm trước
     for (let i = 0; i < CONFIG.DAYS_SELECTABLE; i++) {
       const iso = addDays(now.iso, start + i);
       out.push({ iso, label: DOW_SHORT[dowOf(iso)] });
@@ -1126,7 +1161,8 @@ const state = {
   view: 'home',            // home | cart | thanks | error
   tab: 'ginger',           // ginger | coldbrew | sua (tab đầu tiên là trang chủ)
   cart: [],                // { id, productId, bean, date, qty } hoặc gói tuần { id, productId, pack:[{id, iso}], date, qty }
-  sheet: null,             // { productId, bean, date, qty, option }
+  sheet: null,             // { productId, bean, date, qty, option, now }
+  instock: [],             // hàng sẵn hôm nay, đọc từ Google Sheet: [{ id, note }]
   payment: null,           // id trong CONFIG.PAYMENT_METHODS
   zone: null,              // id trong CONFIG.SHIP_ZONES
   errors: {},
@@ -1147,7 +1183,7 @@ function cartLines() {
         const f = prod(it.id);
         lines.push({
           entryId: e.id, date: it.iso, name: f.name, img: f.img, qty: e.qty, bottles: p.bottles * e.qty,
-          total: i === 0 ? p.price * e.qty : 0, saved: 0, pack: i === 0 ? 'first' : 'child',
+          total: i === 0 ? p.price * e.qty : 0, value: p.price * e.qty / e.pack.length, saved: 0, pack: i === 0 ? 'first' : 'child',
           meta: i === 0 ? `${f.unit} · ${p.name} ${money(p.price)}` : `${f.unit} · (thuộc gói tuần)`,
           valid: stillOrderable(f, it.iso),
         });
@@ -1163,7 +1199,7 @@ function cartLines() {
     if (fee) meta += ` · Moka +${moneyK(fee)}`;
     lines.push({
       entryId: e.id, date: e.date, name: p.name + (b ? ` · hạt ${b.name}` : ''), img: p.thumb || p.img, qty: e.qty, bottles: p.bottles * e.qty,
-      total: goods + fee * e.qty, saved: p.price * e.qty - goods, meta, valid: stillOrderable(p, e.date), freeship: !!p.freeship,
+      total: goods + fee * e.qty, value: goods + fee * e.qty, saved: p.price * e.qty - goods, meta, valid: e.now ? e.date === vnNow().iso && instockOpen() : stillOrderable(p, e.date), freeship: !!p.freeship, now: !!e.now,
     });
   });
   return lines;
@@ -1174,14 +1210,18 @@ function cartGroups() {
   const groups = Object.keys(map).sort().map(date => {
     const lines = map[date];
     const bottles = lines.reduce((s, l) => s + l.bottles, 0);
-    const free = bottles >= CONFIG.FREESHIP_MIN_BOTTLES || lines.some(l => l.freeship);
+    const value = lines.reduce((s, l) => s + l.value, 0);   // tiền hàng của ngày này; gói cả tuần chia đều cho các ngày giao
+    const freeFrom = (zone && zone.freeFrom) || 0;
+    const free = bottles >= CONFIG.FREESHIP_MIN_BOTTLES || lines.some(l => l.freeship) || (freeFrom > 0 && value >= freeFrom);
     return {
       date, lines, bottles,
       total: lines.reduce((s, l) => s + l.total, 0),
       free,
       ship: free ? 0 : zone && zone.fee != null ? zone.fee : null,   // null = chưa biết (chưa chọn khu vực hoặc shop báo riêng)
       need: free ? 0 : Math.max(0, CONFIG.FREESHIP_MIN_BOTTLES - bottles),
+      needMoney: free || !freeFrom ? 0 : Math.ceil(freeFrom - value),   // còn thiếu bao nhiêu tiền hàng để freeship theo khu vực
       valid: lines.every(l => l.valid),
+      now: lines.some(l => l.now),
     };
   });
   // Gói cả tuần: tặng ship 1 ngày giao (ngày muộn nhất trong gói còn phải tính ship)
@@ -1196,6 +1236,7 @@ const shipTotal = groups => groups.reduce((s, g) => s + (g.ship || 0), 0);
 const shipUnknown = groups => groups.some(g => g.ship === null);
 const grandTotal = groups => cartTotal(groups) + shipTotal(groups);
 const PACK_FREE_TEXT = 'Tặng ship (gói cả tuần)';
+const windowOf = g => g.now ? 'giao liền (hàng sẵn)' : CONFIG.DELIVERY_WINDOW;
 const charged = g => !g.free && !g.packFree;
 const shipLabel = g => g.free ? 'Freeship' : g.packFree ? PACK_FREE_TEXT : g.ship === null ? 'Phí ship báo sau' : `Ship ${money(g.ship)}`;
 
@@ -1287,7 +1328,7 @@ function renderSua() {
       <div class="schedule__head">
         <h2>Lịch nấu tuần</h2>
         <p class="schedule__lead">Mỗi vị nấu một ngày cố định, giao chiều ${CONFIG.DELIVERY_WINDOW}.</p>
-        <div class="cutoff">${ICON_CLOCK(16, 1.8)}Đặt trước ${cutoffLabel()} sáng</div>
+        <div class="cutoff">${ICON_CLOCK(16, 1.8)}Chốt ${cutoffLabel()} sáng hôm trước</div>
       </div>
       <div class="schedule__grid" style="--n:${nuts.length}">${schedule}</div>
     </section>
@@ -1331,7 +1372,7 @@ function renderColdbrew() {
         <img class="cb-intro__img" src="img/coldbrew-ly.png" alt="Ly cold brew dâu">
       </div>
       <p>Cold brew ủ lạnh qua đêm từ hạt tuyển Lâm Đồng, rang mộc – êm, dịu, không gắt. Cốt dâu Đà Lạt nấu từng mẻ nhỏ – chua ngọt tự nhiên, đỏ au.</p>
-      <div class="notice">${ICON_CLOCK(18, 1.8)}Đặt trước 1 ngày – giao mỗi ngày ${CONFIG.DELIVERY_WINDOW}</div>
+      <div class="notice">${ICON_CLOCK(18, 1.8)}Chốt ${cutoffLabel()} sáng hôm trước – giao mỗi ngày ${CONFIG.DELIVERY_WINDOW}</div>
     </section>
     <div class="menu">${rows}</div>
     <section class="sec syrup">
@@ -1410,7 +1451,7 @@ function renderGinger() {
     </section>
     <section class="sec gs-intro">
       <p>Gừng sẻ tươi ép lạnh cùng rau củ quả, ép từng mẻ nhỏ mỗi sáng. Không thêm đường, không pha nước, không chất bảo quản.</p>
-      <div class="notice notice--gung">${ICON_CLOCK(18, 1.8)}Đặt trước ${cutoffLabel()} sáng – ép xong giao chiều cùng ngày ${CONFIG.DELIVERY_WINDOW}</div>
+      <div class="notice notice--gung">${ICON_CLOCK(18, 1.8)}Chốt ${cutoffLabel()} sáng hôm trước – ép sáng hôm giao, giao chiều ${CONFIG.DELIVERY_WINDOW}</div>
     </section>
     <div class="shots">${cards}</div>
     ${sets.length ? `<div class="duo${sets.length > 1 ? '' : ' duo--single'}">${setCards}</div>` : ''}
@@ -1419,6 +1460,82 @@ function renderGinger() {
       <div class="why__list">${GINGER_TIPS.map((t, i) => `<div class="why__item"><span class="why__n">${i + 1}</span><div class="why__t">${esc(t)}</div></div>`).join('')}</div>
       <p class="why__note">Gừng tươi khá cay. Nếu đang mang thai hoặc dùng thuốc thường xuyên, bạn hỏi ý bác sĩ trước khi uống mỗi ngày nhé.</p>
     </section>`;
+}
+
+/* ===================== Sẵn hôm nay ===================== */
+/* Đọc CSV (có hỗ trợ ô trong dấu nháy kép). */
+function parseCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/* Ngày trong sheet: 8/12, 8/12/2026, 08-12-2026 (ngày trước tháng) hoặc 2026-12-08. */
+function sheetDate(v, todayIso) {
+  v = String(v || '').trim();
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v);
+  if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  m = /^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?/.exec(v);
+  if (!m) return null;
+  const y = m[3] ? (m[3].length === 2 ? '20' + m[3] : m[3]) : todayIso.slice(0, 4);
+  return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+}
+const instockOpen = () => vnNow().minutes < CONFIG.INSTOCK_UNTIL_HOUR * 60;
+async function loadInstock() {
+  if (!CONFIG.INSTOCK_CSV) return;
+  try {
+    const res = await fetch(CONFIG.INSTOCK_CSV + (CONFIG.INSTOCK_CSV.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    const rows = parseCsv(await res.text()).filter(r => r.some(c => c.trim()));
+    const head = (rows.shift() || []).map(fold);
+    const col = (...names) => head.findIndex(h => names.includes(h));
+    const ci = col('id', 'ma'), cn = col('ten', 'ten mon', 'mon'), cd = col('ngay', 'ngay san', 'san hom nay'), cg = col('ghi chu', 'ghichu', 'note');
+    const today = vnNow().iso, seen = {};
+    state.instock = rows.map(r => {
+      if (sheetDate(r[cd], today) !== today) return null;
+      const key = (r[ci] || '').trim(), name = fold(r[cn]);
+      const p = CONFIG.PRODUCTS.find(x => x.id === key) || (name && CONFIG.PRODUCTS.find(x => fold(x.name) === name));
+      if (!p || p.type === 'pack' || seen[p.id]) return null;
+      seen[p.id] = 1;
+      return { id: p.id, note: cg >= 0 ? (r[cg] || '').trim() : '' };
+    }).filter(Boolean);
+  } catch (err) {
+    state.instock = [];   // không đọc được sheet thì ẩn dải, phần còn lại của trang vẫn chạy bình thường
+  }
+  renderInstock();
+}
+function renderInstock() {
+  const box = $('#today');
+  const items = instockOpen() ? state.instock : [];
+  box.hidden = items.length === 0;
+  if (!items.length) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="today__box">
+      <div class="today__head">
+        <div class="today__kicker"><span class="today__dot" aria-hidden="true"></span>Sẵn hôm nay · ${dm(vnNow().iso)}</div>
+        <h2 class="today__title">Có sẵn, giao liền</h2>
+        <p class="today__sub">Đặt bây giờ, shop giao liền trong ngày.</p>
+      </div>
+      <div class="today__list">${items.map(it => {
+        const p = prod(it.id);
+        return `<div class="today__item">
+          <img class="today__img" src="${imgSrc(p.img)}" alt="" loading="lazy">
+          <div class="today__body">
+            <span class="today__name">${esc(p.name)}</span>
+            <span class="today__meta">${it.note ? esc(it.note) : 'Sẵn hôm nay'}</span>
+            <span class="today__price">${money(p.price)}</span>
+          </div>
+          <button class="btn btn--ink btn--sm today__btn" type="button" data-action="add" data-id="${p.id}" data-now="1" aria-label="Mua ${esc(p.name)}, giao liền hôm nay">Mua</button>
+        </div>`;
+      }).join('')}</div>
+    </div>`;
 }
 
 /* ===================== Điều hướng ===================== */
@@ -1482,11 +1599,12 @@ function renderCartBar() {
 }
 
 /* ===================== Bottom sheet ===================== */
-function openSheet(productId) {
+function openSheet(productId, now) {
   const p = prod(productId);
   if (!p) return;
-  const s = { productId, qty: 1, bean: null, date: null, option: 0 };
-  if (p.type !== 'pack') s.date = datesFor(p)[0].iso;
+  const s = { productId, qty: 1, bean: null, date: null, option: 0, now: !!now };
+  if (s.now) s.date = vnNow().iso;
+  else if (p.type !== 'pack') s.date = datesFor(p)[0].iso;
   state.sheet = s;
   renderSheet();
   const sheet = $('#sheet'), overlay = $('#overlay');
@@ -1562,13 +1680,18 @@ function renderSheet() {
   }
 
   // Ngày giao
-  if (p.type === 'pack') {
+  if (s.now) {
+    html += `<div class="sheet__block">
+      <div class="sheet__blockhead"><span class="label">Ngày giao</span><span class="sheet__hint">Hàng sẵn</span></div>
+      <div class="nowbox"><b>Giao liền hôm nay · ${dayLong(s.date)}</b><span>Shop nhắn xác nhận còn hàng rồi giao liền cho bạn.</span></div>
+    </div>`;
+  } else if (p.type === 'pack') {
     const options = packOptions(p), cur = options[s.option];
     html += `<div class="sheet__block">
       <div class="sheet__blockhead"><span class="label">Tuần bắt đầu</span><span class="sheet__hint">Giao đúng ngày nấu, chiều ${CONFIG.DELIVERY_WINDOW}</span></div>
       <div class="chips chips--grid">${options.map((o, i) => `<button class="chip${i === s.option ? ' is-on' : ''}" type="button" aria-pressed="${i === s.option}" data-action="option" data-option="${i}"><small>${o.label}</small><b>từ ${dayShort(o.iso)}</b></button>`).join('')}</div>
       <div class="packdates">${cur.items.map(it => `<div><b>${dayShort(it.iso)}</b><span>${esc(prod(it.id).name)}</span></div>`).join('')}</div>
-      <div class="sheet__note">${ICON_CLOCK(14, 2)}Đặt trước ${cutoffLabel()} sáng ${lower(dayLong(options[0].iso))} để kịp tuần gần nhất</div>
+      <div class="sheet__note">${ICON_CLOCK(14, 2)}Đặt trước ${cutoffLabel()} sáng ${lower(dayLong(addDays(options[0].iso, -1)))} để kịp tuần gần nhất</div>
       <div class="sheet__note sheet__note--ship">${ICON_ALERT}${packShipText(p)}</div>
     </div>`;
   } else if (p.rule === 'cookday') {
@@ -1576,12 +1699,13 @@ function renderSheet() {
     html += `<div class="sheet__block">
       <div class="sheet__blockhead"><span class="label">Ngày giao</span><span class="sheet__hint">Giao đúng ngày nấu, chiều ${CONFIG.DELIVERY_WINDOW}</span></div>
       <div class="chips chips--grid">${dates.map(d => `<button class="chip${d.iso === s.date ? ' is-on' : ''}" type="button" aria-pressed="${d.iso === s.date}" data-action="date" data-date="${d.iso}"><small>${d.label}</small><b>${dayShort(d.iso)}</b></button>`).join('')}</div>
-      <div class="sheet__note">${ICON_CLOCK(14, 2)}Đặt trước ${cutoffLabel()} sáng ${lower(DOW_LONG[p.cookDay])} để kịp mẻ ${dm(s.date)}</div>
+      <div class="sheet__note">${ICON_CLOCK(14, 2)}Đặt trước ${cutoffLabel()} sáng ${lower(dayLong(addDays(s.date, -1)))} để kịp mẻ ${dm(s.date)}</div>
     </div>`;
   } else {
     const dates = datesFor(p);
-    const closed = p.rule === 'sameday' && !beforeCutoff(now) ? `<div class="chip is-closed" aria-disabled="true"><small>Đã chốt</small><b>${dm(now.iso)}</b></div>` : '';
-    const hint = p.rule === 'sameday' ? `Chốt đơn trước ${cutoffLabel()}` : `Đặt trước 1 ngày · ${CONFIG.DELIVERY_WINDOW}`;
+    const closedIso = beforeCutoff(now) ? null : p.rule === 'sameday' ? now.iso : addDays(now.iso, 1);
+    const closed = closedIso ? `<div class="chip is-closed" aria-disabled="true"><small>Đã chốt</small><b>${dm(closedIso)}</b></div>` : '';
+    const hint = p.rule === 'sameday' ? `Chốt đơn trước ${cutoffLabel()}` : `Chốt ${cutoffLabel()} sáng hôm trước`;
     html += `<div class="sheet__block sheet__block--flush">
       <div class="sheet__blockhead"><span class="label">Ngày giao</span><span class="sheet__hint">${hint}</span></div>
       <div class="chips">${closed}${dates.map(d => `<button class="chip${d.iso === s.date ? ' is-on' : ''}" type="button" aria-pressed="${d.iso === s.date}" data-action="date" data-date="${d.iso}"><small>${d.label}</small><b>${dm(d.iso)}</b></button>`).join('')}</div>
@@ -1622,10 +1746,12 @@ function confirmAdd() {
     if (found) found.qty = Math.min(99, found.qty + s.qty);
     else state.cart.push({ id: nextId++, productId: p.id, pack: opt.items, date: opt.iso, qty: s.qty });
   } else {
-    if (!datesFor(p).some(d => d.iso === s.date)) { s.date = datesFor(p)[0].iso; renderSheet(); toast('Ngày vừa chọn đã chốt đơn, mời bạn chọn lại ngày giao'); return; }
-    const found = state.cart.find(e => e.productId === p.id && e.date === s.date && (e.bean || null) === (s.bean || null));
+    if (s.now) {
+      if (s.date !== vnNow().iso || !instockOpen()) { closeSheet(); toast('Hàng sẵn hôm nay đã hết giờ nhận đơn, bạn đặt trước cho ngày khác nhé'); return; }
+    } else if (!datesFor(p).some(d => d.iso === s.date)) { s.date = datesFor(p)[0].iso; renderSheet(); toast('Ngày vừa chọn đã chốt đơn, mời bạn chọn lại ngày giao'); return; }
+    const found = state.cart.find(e => e.productId === p.id && e.date === s.date && !!e.now === s.now && (e.bean || null) === (s.bean || null));
     if (found) found.qty = Math.min(99, found.qty + s.qty);
-    else state.cart.push({ id: nextId++, productId: p.id, bean: s.bean, date: s.date, qty: s.qty });
+    else state.cart.push({ id: nextId++, productId: p.id, bean: s.bean, date: s.date, qty: s.qty, now: s.now });
   }
   closeSheet();
   renderCartBar();
@@ -1669,7 +1795,7 @@ function renderCart() {
   const cells = n => Array.from({ length: CONFIG.FREESHIP_MIN_BOTTLES }, (_, i) => `<i${i < n ? ' class="is-full"' : ''}></i>`).join('');
   $('#cart-slips').innerHTML = groups.map(g => `<div class="slip">
       <div class="slip__head">
-        <div class="slip__headtext"><span class="slip__title">Phiếu đơn · ${dayLong(g.date)}</span><span class="slip__time">Giao ${CONFIG.DELIVERY_WINDOW}</span></div>
+        <div class="slip__headtext"><span class="slip__title">Phiếu đơn · ${dayLong(g.date)}</span><span class="slip__time">${g.now ? 'Hàng sẵn · giao liền trong ngày' : `Giao ${CONFIG.DELIVERY_WINDOW}`}</span></div>
         ${g.free ? '<span class="slip__free">Freeship</span>' : g.packFree ? '<span class="slip__free">Tặng ship</span>' : ''}
       </div>
       ${g.lines.map(l => `<div class="line">
@@ -1684,10 +1810,10 @@ function renderCart() {
           </div>
         </div>
       </div>`).join('')}
-      ${g.valid ? '' : `<div class="slip__warn">${ICON_ALERT}<span>Ngày này đã qua giờ chốt đơn. Bạn xóa món rồi chọn lại ngày giao khác nhé.</span></div>`}
+      ${g.valid ? '' : `<div class="slip__warn">${ICON_ALERT}<span>${g.now ? 'Hàng sẵn hôm nay đã hết giờ nhận đơn. Bạn xóa món rồi đặt trước cho ngày khác nhé.' : 'Ngày này đã qua giờ chốt đơn. Bạn xóa món rồi chọn lại ngày giao khác nhé.'}</span></div>`}
       <div class="meter">
         <div class="meter__cells" role="img" aria-label="${g.bottles} trên ${CONFIG.FREESHIP_MIN_BOTTLES} chai để freeship">${cells(g.free ? CONFIG.FREESHIP_MIN_BOTTLES : g.bottles)}</div>
-        <span class="meter__note">${g.free ? 'Đơn ngày này được freeship' : g.packFree ? 'Ngày này được tặng ship nhờ gói cả tuần' : `Thêm ${g.need} chai nữa để được freeship`}</span>
+        <span class="meter__note">${g.free ? 'Đơn ngày này được freeship' : g.packFree ? 'Ngày này được tặng ship nhờ gói cả tuần' : `Thêm ${g.need} chai${g.needMoney ? ` hoặc ${money(g.needMoney)} tiền hàng` : ''} nữa để được freeship`}</span>
       </div>
     </div>`).join('');
   const unfree = groups.filter(charged).length, zone = shipZone(state.zone);
@@ -1783,7 +1909,7 @@ function confirmText(order) {
   const c = order.customer, bank = CONFIG.BANK, unknown = shipUnknown(order.groups);
   const out = [`${CONFIG.SHOP_NAME} xin xác nhận đơn ${order.code} của bạn ${c.name}:`, ''];
   order.groups.forEach(g => {
-    out.push(`▸ Giao ${DOW_LONG[dowOf(g.date)]} ${dm2(g.date)} · ${CONFIG.DELIVERY_WINDOW}`);
+    out.push(`▸ Giao ${DOW_LONG[dowOf(g.date)]} ${dm2(g.date)} · ${windowOf(g)}`);
     g.lines.forEach(l => out.push(lineText(l)));
     out.push(g.free ? 'Phí ship: Freeship' : g.packFree ? `Phí ship: ${PACK_FREE_TEXT}` : g.ship === null ? 'Phí ship: [shop điền]' : `Phí ship: ${money(g.ship)}`, '');
   });
@@ -1795,13 +1921,14 @@ function confirmText(order) {
   return out.join('\n');
 }
 function daySubject(order, g) {
-  return `[${DOW_SHORT[dowOf(g.date)]} ${dm2(g.date)}] ${order.code} · ${g.bottles} chai${g.free ? ' · FREESHIP' : ''} · ${order.customer.name}`;
+  return `[${DOW_SHORT[dowOf(g.date)]} ${dm2(g.date)}]${g.now ? ' GIAO LIỀN ·' : ''} ${order.code} · ${g.bottles} chai${g.free ? ' · FREESHIP' : ''} · ${order.customer.name}`;
 }
 function dayBody(order, g, index) {
   const c = order.customer, n = order.groups.length;
   return [
     `Mã đơn: ${order.code}`,
-    `Ngày giao: ${DOW_LONG[dowOf(g.date)]} ${dm2(g.date)} · ${CONFIG.DELIVERY_WINDOW}`,
+    `Ngày giao: ${DOW_LONG[dowOf(g.date)]} ${dm2(g.date)} · ${windowOf(g)}`,
+    g.now ? 'HÀNG SẴN: kiểm tra còn hàng, nhắn khách xác nhận rồi giao liền' : null,
     n > 1 ? `Đơn này có ${n} ngày giao (email này là ngày ${index + 1}/${n})` : null,
     '',
     ...g.lines.map(lineText),
@@ -1826,7 +1953,7 @@ function dayBody(order, g, index) {
 function zaloText(order) {
   const c = order.customer, out = [`ĐƠN ĐẶT HÀNG ${order.code}`, ''];
   order.groups.forEach(g => {
-    out.push(`▸ Giao ${DOW_LONG[dowOf(g.date)]} ${dm2(g.date)} · ${CONFIG.DELIVERY_WINDOW}`);
+    out.push(`▸ Giao ${DOW_LONG[dowOf(g.date)]} ${dm2(g.date)} · ${windowOf(g)}`);
     g.lines.forEach(l => out.push(lineText(l)));
     out.push(`${g.bottles} chai · ${money(g.total)} · ${shipLabel(g)}`, '');
   });
@@ -1997,7 +2124,7 @@ document.addEventListener('click', e => {
   if (a === 'tab') setTab(el.dataset.tab, true);
   else if (a === 'scroll') { const t = document.getElementById(el.dataset.target); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (a === 'faq') { const i = +el.dataset.index; state.faqOpen = state.faqOpen === i ? -1 : i; renderFaq(); const q = $(`[data-action="faq"][data-index="${i}"]`); if (q) q.focus({ preventScroll: true }); }
-  else if (a === 'add') openSheet(el.dataset.id);
+  else if (a === 'add') openSheet(el.dataset.id, el.dataset.now === '1');
   else if (a === 'close-sheet') closeSheet();
   else if (a === 'bean' && s) { s.bean = el.dataset.bean; renderSheet(); }
   else if (a === 'date' && s) { s.date = el.dataset.date; renderSheet(); }
@@ -2030,16 +2157,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.shee
   applyPromo();
   renderStatic();
   renderView();
+  loadInstock();
   // Qua giờ chốt đơn trong lúc khách đang mở trang thì lịch nấu và giỏ hàng tự cập nhật
-  let stamp = JSON.stringify(vnNow().iso + beforeCutoff(vnNow()));
+  const tick = () => JSON.stringify(vnNow().iso + beforeCutoff(vnNow()) + instockOpen());
+  let stamp = tick();
   setInterval(() => {
-    const now = JSON.stringify(vnNow().iso + beforeCutoff(vnNow()));
+    const now = tick();
     if (now === stamp) return;
     stamp = now;
     renderSua();
+    renderInstock();
     if (state.sheet) renderSheet();
     if (state.view === 'cart' && !state.sending) renderCart();
   }, 30000);
+  setInterval(loadInstock, 10 * 60 * 1000);   // đọc lại Google Sheet mỗi 10 phút
 })();
 </script>
 </body>
