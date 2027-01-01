@@ -9,7 +9,9 @@
   var $=function(id){return document.getElementById(id)};
   var toast=$('toast'),tt;
   function show(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){toast.hidden=true},1800)}
-  function track(name){try{if(window.fbq)fbq('trackCustom',name);if(window.gtag)gtag('event',name)}catch(e){}}
+  function track(name,p){p=p||{};try{if(window.fbq)fbq('trackCustom',name,p);if(window.gtag)gtag('event',name,p)}catch(e){}}
+  // Tên sách gửi sang Analytics
+  var GA={andam:'an_dam',nntc:'nntc',combo:'combo'},BOOK=plan;
 
   // VietQR (chuẩn EMVCo/NAPAS), CRC16-CCITT
   function tlv(id,v){return id+String(v.length).padStart(2,'0')+v}
@@ -52,7 +54,7 @@
     $('qr').innerHTML='<img alt="Mã VietQR '+money(P.amount)+', nội dung '+nd+'" src="'+url+'">';
     var a=$('save-qr');a.href=url;a.download='QR-LITI-'+P.code.replace(' ','')+(url.indexOf('data:image/png')===0?'.png':'.gif');
   }
-  function choose(p,jump){plan=p;render();track('choose_'+p);if(jump)$('dat-mua').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  function choose(p,jump){plan=p;render();track('choose_'+p,{package:GA[p]});if(jump)$('dat-mua').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 
   document.querySelectorAll('.plan [data-plan]').forEach(function(b){b.addEventListener('click',function(){choose(b.dataset.plan,true)})});
   document.querySelectorAll('.picked [data-plan]').forEach(function(b){b.addEventListener('click',function(){choose(b.dataset.plan,false)})});
@@ -62,9 +64,16 @@
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){show('Đã chép: '+v)},function(){show('Bấm giữ để sao chép')})}
     else show('Bấm giữ để sao chép');
   }
-  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy)})});
-  $('copy-nd').addEventListener('click',function(){copy(content())});
-  document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){track(a.dataset.ev)})});
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy);track('copy_account',{package:GA[plan]})})});
+  $('copy-nd').addEventListener('click',function(){copy(content());track('copy_note',{package:GA[plan]})});
+  document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){
+    var ev=a.dataset.ev,pos=a.dataset.pos;
+    track(ev,ev==='save_qr'||ev==='zalo'?{package:GA[plan]}:null);
+    // Mọi nút đọc thử gửi thêm một sự kiện chung, kèm vị trí của nút
+    if(pos){track('sample_open',{book:GA[BOOK],position:pos});leadBuy()}
+  })});
+  // Dùng trong khung đọc thử (doc-thu.js)
+  window.LITI={track:track,book:GA[BOOK],name:PLANS[BOOK].name,price:money(PLANS[BOOK].amount),pick:function(){plan=BOOK;render()}};
 
   // iPhone, iPad: mở bảng chia sẻ để chọn "Lưu hình ảnh" vào thư viện. Máy khác tải thẳng file PNG
   var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -81,11 +90,18 @@
     navigator.share({files:[f]}).catch(function(err){if(err&&err.name!=='AbortError')show('Bấm giữ vào mã QR để lưu ảnh')});
   });
 
-  // Ẩn thanh dính khi đang ở bảng giá hoặc thanh toán
+  // Thanh dính: mới vào thì nổi nút đọc thử; đã mở đọc thử hoặc đã tới bảng giá thì nổi nút mua
   var sticky=$('sticky');
+  function leadBuy(){
+    sticky.querySelectorAll('.btn').forEach(function(b){
+      var buy=b.getAttribute('href')==='#chon-goi';
+      b.classList.toggle('solid',buy);b.classList.toggle('ghost',!buy);
+    });
+  }
+  // Ẩn thanh dính khi đang ở bảng giá hoặc thanh toán
   if('IntersectionObserver' in window){
     var seen=new Set();
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});sticky.classList.toggle('hide',seen.size>0)},{threshold:.15});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target);if(e.isIntersecting&&e.target.id==='chon-goi')leadBuy()});sticky.classList.toggle('hide',seen.size>0)},{threshold:.15});
     ['chon-goi','dat-mua'].forEach(function(id){io.observe($(id))});
   }
   window.addEventListener('load',render);

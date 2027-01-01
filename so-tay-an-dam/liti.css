@@ -35,8 +35,8 @@ section{padding-block:64px}
 .hero .lede{font-size:18px;margin-top:16px;max-width:32em;color:var(--brown)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chips span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.price-line{margin-top:14px;font-size:15px;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.price-line{margin-top:16px;font-size:15px;color:var(--muted)}
 .price-line b{color:var(--ink);font-size:18px}
 .stack{position:relative;justify-self:center;width:100%;max-width:380px;aspect-ratio:596/843}
 .stack img{position:absolute;width:78%;border-radius:6px;box-shadow:0 22px 44px -22px rgba(46,38,35,.55);border:1px solid var(--line)}

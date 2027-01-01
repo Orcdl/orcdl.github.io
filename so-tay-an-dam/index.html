@@ -1,8 +1,20 @@
 <!doctype html>
 <html lang="vi">
 <head>
+<meta charset="utf-8">
 <!-- Google Analytics 4 -->
 <script>
+// Máy của chủ trang: mở trang với ?noga=1 một lần thì từ đó không đếm nữa, ?noga=0 thì đếm lại.
+// Phải đặt cờ trước khi gọi gtag('config').
+(function(){
+  var tat=false,m=/[?&]noga=([01])(&|$)/.exec(location.search);
+  try{
+    if(m){if(m[1]==='1')localStorage.setItem('liti_noga','1');else localStorage.removeItem('liti_noga')}
+    tat=localStorage.getItem('liti_noga')==='1';
+  }catch(e){}
+  if(m)tat=m[1]==='1'; // máy chặn localStorage thì vẫn tắt được cho lần mở này
+  if(tat)window['ga-disable-G-VT80K0V0V9']=true;
+})();
 // Trang nằm trong khung nhúng (B12) thường bị trình duyệt chặn cookie, khi đó GA không gửi gì.
 // Nếu đúng là bị chặn thì cho GA ngăn nhớ tạm trong trang: mất khi đóng trang, không lưu vào máy khách.
 (function(){
@@ -28,7 +40,6 @@
   gtag('js', new Date());
   gtag('config', 'G-VT80K0V0V9');
 </script>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sổ tay ăn dặm 3 bữa – LITI</title>
 <meta name="description" content="121 công thức ăn dặm cho bé 6–12 tháng, thực đơn 8 tuần kèm giỏ đi chợ, không nêm muối đường. File PDF 178 trang, 59.000đ. Đọc thử 18 trang miễn phí.">
@@ -38,11 +49,12 @@
 <meta property="og:url" content="https://orcdl.github.io/so-tay-an-dam/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FCF3E5">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="liti.css?v=3">
-<link rel="stylesheet" href="doc-thu.css">
+<link rel="stylesheet" href="liti.css?v=4">
+<link rel="stylesheet" href="doc-thu.css?v=2">
 </head>
 <body>
 
@@ -54,11 +66,11 @@
       <h1>6 giờ sáng, con&nbsp;dậy&nbsp;rồi. Hôm&nbsp;nay nấu&nbsp;cháo&nbsp;gì?</h1>
       <p class="lede">121 món cho bé 6–12 tháng, món nào cũng ghi tuổi bắt đầu. Từ 8 tháng có sẵn thực đơn từng tuần, kèm giỏ&nbsp;đi&nbsp;chợ.</p>
       <div class="chips"><span>Sáng · cháo</span><span>Trưa · món tự bốc</span><span>Tối · cơm nát</span></div>
-      <div class="cta-row">
-        <a class="btn solid" href="#chon-goi" data-ev="hero_buy">Mua sổ · 59k</a>
-        <a class="btn ghost" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="hero_sample">Đọc thử 18 trang miễn phí</a>
-      </div>
       <p class="price-line"><b>59.000đ</b> · Mua một lần · File PDF 178 trang</p>
+      <div class="cta-row">
+        <a class="btn solid" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="hero_sample" data-pos="hero">Đọc thử 18 trang miễn phí</a>
+        <a class="btn ghost" href="#chon-goi" data-ev="hero_buy">Mua sổ · 59k</a>
+      </div>
     </div>
     <div class="stack" aria-hidden="true">
       <img class="back" src="t-11.webp" alt="" width="596" height="843">
@@ -150,17 +162,17 @@
       <p>Ba mẹ chọn một câu, mình mở đúng trang sổ cho xem.</p>
     </div>
     <div class="asks">
-      <button class="ask" type="button" data-deck="sang" data-ev="ask_sang" aria-haspopup="dialog">
+      <button class="ask" type="button" data-deck="sang" data-ev="ask_sang" data-pos="question" aria-haspopup="dialog">
         <span class="q">Sáng nay con ăn gì?</span>
         <span class="a">Tra cứu nhanh bữa sáng, rồi công thức cháo cá hồi bí đỏ mồng tơi</span>
         <span class="go">Mở 2 trang sổ</span>
       </button>
-      <button class="ask" type="button" data-deck="blw" data-ev="ask_blw" aria-haspopup="dialog">
+      <button class="ask" type="button" data-deck="blw" data-ev="ask_blw" data-pos="question" aria-haspopup="dialog">
         <span class="q">Đút thìa hay để con tự bốc?</span>
         <span class="a">Phần mở đầu: sổ kết hợp BLW và đút thìa, ba mẹ lo phần nào, con lo phần nào</span>
         <span class="go">Mở 2 trang sổ</span>
       </button>
-      <button class="ask" type="button" data-deck="tuan" data-ev="ask_tuan" aria-haspopup="dialog">
+      <button class="ask" type="button" data-deck="tuan" data-ev="ask_tuan" data-pos="question" aria-haspopup="dialog">
         <span class="q">Tuần này nấu món gì cho đỡ trùng?</span>
         <span class="a">Thực đơn tuần 1 cho bé 8–9 tháng và bé 10–12 tháng</span>
         <span class="go">Mở 2 trang sổ</span>
@@ -195,12 +207,12 @@
       <p>Ba mẹ bấm vào một trang để mở, rồi vuốt ngang để đọc tiếp.</p>
     </div>
     <div class="pages">
-      <a href="xem-thu.pdf" data-deck="sach" data-page="3" data-ev="gallery_page_03" aria-haspopup="dialog"><figure><img src="t-03.webp" alt="Trang tra cứu nhanh bữa sáng" loading="lazy" width="596" height="843"><figcaption>Tra cứu nhanh 121 món</figcaption></figure></a>
-      <a href="xem-thu.pdf" data-deck="sach" data-page="12" data-ev="gallery_page_12" aria-haspopup="dialog"><figure><img src="t-11.webp" alt="Thực đơn 7 ngày tuần 1 cho bé 8–9 tháng" loading="lazy" width="596" height="843"><figcaption>Thực đơn tuần 1 · bé 8–9 tháng</figcaption></figure></a>
-      <a href="xem-thu.pdf" data-deck="sach" data-page="13" data-ev="gallery_page_13" aria-haspopup="dialog"><figure><img src="t-12.webp" alt="Thực đơn 7 ngày tuần 1 cho bé 10–12 tháng" loading="lazy" width="596" height="843"><figcaption>Thực đơn tuần 1 · bé 10–12 tháng</figcaption></figure></a>
-      <a href="xem-thu.pdf" data-deck="sach" data-page="15" data-ev="gallery_page_15" aria-haspopup="dialog"><figure><img src="t-14.webp" alt="Công thức cháo cá hồi bí đỏ mồng tơi" loading="lazy" width="596" height="843"><figcaption>Công thức món số 2</figcaption></figure></a>
+      <a href="xem-thu.pdf" data-deck="sach" data-page="3" data-ev="gallery_page_03" data-pos="gallery" aria-haspopup="dialog"><figure><img src="t-03.webp" alt="Trang tra cứu nhanh bữa sáng" loading="lazy" width="596" height="843"><figcaption>Tra cứu nhanh 121 món</figcaption></figure></a>
+      <a href="xem-thu.pdf" data-deck="sach" data-page="12" data-ev="gallery_page_12" data-pos="gallery" aria-haspopup="dialog"><figure><img src="t-11.webp" alt="Thực đơn 7 ngày tuần 1 cho bé 8–9 tháng" loading="lazy" width="596" height="843"><figcaption>Thực đơn tuần 1 · bé 8–9 tháng</figcaption></figure></a>
+      <a href="xem-thu.pdf" data-deck="sach" data-page="13" data-ev="gallery_page_13" data-pos="gallery" aria-haspopup="dialog"><figure><img src="t-12.webp" alt="Thực đơn 7 ngày tuần 1 cho bé 10–12 tháng" loading="lazy" width="596" height="843"><figcaption>Thực đơn tuần 1 · bé 10–12 tháng</figcaption></figure></a>
+      <a href="xem-thu.pdf" data-deck="sach" data-page="15" data-ev="gallery_page_15" data-pos="gallery" aria-haspopup="dialog"><figure><img src="t-14.webp" alt="Công thức cháo cá hồi bí đỏ mồng tơi" loading="lazy" width="596" height="843"><figcaption>Công thức món số 2</figcaption></figure></a>
     </div>
-    <div class="center"><a class="btn ghost" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="gallery_sample">Mở bản đọc thử 18 trang</a></div>
+    <div class="center"><a class="btn ghost" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="gallery_sample" data-pos="gallery">Mở bản đọc thử 18 trang</a></div>
   </div>
 </section>
 
@@ -332,14 +344,14 @@
 </footer>
 
 <nav class="sticky" id="sticky" aria-label="Đặt mua nhanh">
-  <a class="btn ghost" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="sticky_sample">Đọc thử</a>
-  <a class="btn solid" href="#chon-goi" data-ev="sticky_buy">Mua sổ · 59k</a>
+  <a class="btn solid" href="xem-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="sticky_sample" data-pos="sticky">Đọc thử</a>
+  <a class="btn ghost" href="#chon-goi" data-ev="sticky_buy">Mua sổ · 59k</a>
 </nav>
 
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script src="qrcode.js" defer></script>
-<script src="checkout.js?v=4" defer></script>
-<script src="doc-thu.js?v=3" defer></script>
+<script src="checkout.js?v=5" defer></script>
+<script src="doc-thu.js?v=4" defer></script>
 </body>
 </html>

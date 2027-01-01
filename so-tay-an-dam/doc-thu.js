@@ -54,15 +54,19 @@
   }
   var track=$('v-track'),title=$('v-title'),count=$('v-count'),cap=$('v-cap');
   var prev=$('v-prev'),next=$('v-next'),zoom=$('v-zoom');
-  var deck=null,idx=0,opener=null,afterClose=null;
+  var deck=null,deckKey='',idx=0,opener=null,afterClose=null,ended=false,closeT;
+  var L=window.LITI||{track:function(){},pick:function(){},book:'',name:'',price:''};
   var smooth=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'};
   function track_(n){try{if(window.gtag)gtag('event',n)}catch(e){}}
 
   function update(){
-    var n=deck.pages.length,p=deck.pages[idx];
-    count.textContent='Trang '+(idx+1)+'/'+n;
-    cap.textContent=p.cap;
-    prev.disabled=idx===0; next.disabled=idx===n-1;
+    // Sau trang cuối là thẻ mua, nằm ở vị trí n
+    var n=deck.pages.length,end=idx===n;
+    count.textContent=end?'Hết phần đọc thử':'Trang '+(idx+1)+'/'+n;
+    cap.textContent=end?'':deck.pages[idx].cap;
+    prev.disabled=idx===0; next.disabled=end; zoom.disabled=end;
+    dlg.classList.toggle('at-end',end);
+    if(end&&!ended){ended=true;L.track('sample_end',{book:L.book,position:opener&&opener.dataset.pos||''})}
   }
   function setZoom(on){
     dlg.classList.toggle('zoomed',on);
@@ -75,14 +79,31 @@
   }
   function go(i){
     if(!deck)return;
-    i=Math.max(0,Math.min(deck.pages.length-1,i));
+    i=Math.max(0,Math.min(deck.pages.length,i));
     if(dlg.classList.contains('zoomed'))setZoom(false);
     idx=i; update();
     track.scrollTo({left:i*track.clientWidth,behavior:smooth()});
   }
 
+  // Thẻ cuối: mua đúng cuốn vừa đọc, hỏi Zalo, hoặc tải PDF
+  function endCard(){
+    var s=document.createElement('div');s.className='v-slide v-end';
+    s.setAttribute('role','group');s.setAttribute('aria-label','Hết phần đọc thử');
+    s.innerHTML='<div class="v-card"><h3>'+L.name+'</h3>'
+      +'<a class="btn solid" href="#chon-goi">Mua '+(L.book==='an_dam'?'sổ':'sách')+' · '+L.price+'</a>'
+      +'<a class="btn ghost" href="https://zalo.me/0387566754" target="_blank" rel="noopener">Hỏi LITI qua Zalo</a>'
+      +(deckKey!=='sach'?'<button class="v-link" type="button">Đọc tiếp bản đọc thử 18 trang</button>':'')
+      +'<a class="v-link" href="'+PDF+'" target="_blank" rel="noopener">Tải bản đọc thử (PDF)</a></div>';
+    var a=s.querySelectorAll('.btn'),more=s.querySelector('button');
+    a[0].addEventListener('click',function(e){L.track($('v-buy').dataset.ev,{position:'sample_end'});buy(e)});
+    a[1].addEventListener('click',function(){L.track('zalo',{package:L.book,position:'sample_end'})});
+    if(more)more.addEventListener('click',function(){track_('viewer_sample');open('sach',more,0)});
+    return s;
+  }
+
   function open(key,btn,start){
-    deck=DECKS[key]; if(!deck)return;
+    if(!DECKS[key])return;
+    deck=DECKS[key];deckKey=key;ended=false;
     // Đang mở khung mà bấm sang tập trang khác thì chỉ thay trang, không mở thêm khung
     var swap=dlg.open;
     if(!swap)opener=btn;
@@ -98,6 +119,7 @@
       im.addEventListener('dblclick',function(){setZoom(!dlg.classList.contains('zoomed'))});
       s.appendChild(im);track.appendChild(s);
     });
+    track.appendChild(endCard());
     setZoom(false);update();
     if(swap){track.scrollLeft=idx*track.clientWidth;$('v-close').focus();return}
     dlg.showModal();
@@ -110,9 +132,14 @@
   // Mọi cách đóng đều đi qua đây: lùi lại mục lịch sử đã thêm, để nút Back không đưa khách rời trang
   function requestClose(then){
     afterClose=then||null;
-    if(history.state&&history.state.litiViewer)history.back(); else finishClose();
+    if(history.state&&history.state.litiViewer){
+      history.back();
+      // Vài trình duyệt trong app không báo popstate: tự đóng để khách không kẹt trong khung
+      closeT=setTimeout(function(){if(dlg.open)finishClose()},500);
+    }else finishClose();
   }
   function finishClose(){
+    clearTimeout(closeT);
     if(!dlg.open)return;
     dlg.close();
     document.documentElement.classList.remove('v-open');
@@ -135,13 +162,15 @@
   prev.addEventListener('click',function(){go(idx-1)});
   next.addEventListener('click',function(){go(idx+1)});
   zoom.addEventListener('click',function(){setZoom(!dlg.classList.contains('zoomed'))});
-  $('v-buy').addEventListener('click',function(e){
+  function buy(e){
     e.preventDefault();
+    L.pick();
     requestClose(function(){
       var t=$('chon-goi');t.scrollIntoView({behavior:smooth()});
       t.setAttribute('tabindex','-1');t.focus({preventScroll:true});
     });
-  });
+  }
+  $('v-buy').addEventListener('click',buy);
   dlg.addEventListener('keydown',function(e){
     if(dlg.classList.contains('zoomed'))return;
     if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}

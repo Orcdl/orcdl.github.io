@@ -1,8 +1,20 @@
 <!doctype html>
 <html lang="vi">
 <head>
+<meta charset="utf-8">
 <!-- Google Analytics 4 -->
 <script>
+// Máy của chủ trang: mở trang với ?noga=1 một lần thì từ đó không đếm nữa, ?noga=0 thì đếm lại.
+// Phải đặt cờ trước khi gọi gtag('config').
+(function(){
+  var tat=false,m=/[?&]noga=([01])(&|$)/.exec(location.search);
+  try{
+    if(m){if(m[1]==='1')localStorage.setItem('liti_noga','1');else localStorage.removeItem('liti_noga')}
+    tat=localStorage.getItem('liti_noga')==='1';
+  }catch(e){}
+  if(m)tat=m[1]==='1'; // máy chặn localStorage thì vẫn tắt được cho lần mở này
+  if(tat)window['ga-disable-G-VT80K0V0V9']=true;
+})();
 // Trang nằm trong khung nhúng (B12) thường bị trình duyệt chặn cookie, khi đó GA không gửi gì.
 // Nếu đúng là bị chặn thì cho GA ngăn nhớ tạm trong trang: mất khi đóng trang, không lưu vào máy khách.
 (function(){
@@ -28,7 +40,6 @@
   gtag('js', new Date());
   gtag('config', 'G-VT80K0V0V9');
 </script>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ngôn ngữ tích cực với con – LITI</title>
 <meta name="description" content="Ebook giúp ba mẹ nói với con bằng ngôn ngữ tích cực: lắng nghe, dạy con điều tiết cảm xúc, xử lý hành vi chưa đúng, xây dựng sự tự tin. File PDF, 79.000đ, đọc thử miễn phí.">
@@ -38,11 +49,12 @@
 <meta property="og:image" content="https://orcdl.github.io/ngon-ngu-tich-cuc/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FCF3E5">
+<link rel="icon" href="data:,">
 <link rel="preload" href="../so-tay-an-dam/fonts/lobster-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../so-tay-an-dam/fonts/lobster-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../so-tay-an-dam/fonts.css">
-<link rel="stylesheet" href="../so-tay-an-dam/liti.css?v=3">
-<link rel="stylesheet" href="../so-tay-an-dam/doc-thu.css">
+<link rel="stylesheet" href="../so-tay-an-dam/liti.css?v=4">
+<link rel="stylesheet" href="../so-tay-an-dam/doc-thu.css?v=2">
 <style>
 /* Bìa dựng bằng CSS khi chưa có ảnh bìa */
 .bookcover{justify-self:center;width:100%;max-width:320px;aspect-ratio:596/843;border-radius:6px;background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 50px -22px rgba(46,38,35,.55);transform:rotate(-2deg);display:flex;flex-direction:column;justify-content:space-between;padding:28px 24px;position:relative;overflow:hidden}
@@ -65,6 +77,9 @@
 .swap .yes{font-weight:600;margin-top:8px}
 .swap .yes::before{content:'→ ';color:var(--cta)}
 .swap small{display:block;font-size:12px;color:var(--brown);margin-top:10px}
+.first-swap{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:16px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--cta);border-radius:10px;width:fit-content;max-width:100%}
+.first-swap s{color:var(--muted)}
+.first-swap b::before{content:'→ ';color:var(--cta)}
 @media (max-width:860px){.chapters,.swap{grid-template-columns:1fr}.bookcover{max-width:260px}}
 @media (max-width:420px){.chapters li{grid-template-columns:1fr;gap:2px}}
 @media (prefers-reduced-motion:reduce){.bookcover{transform:none}}
@@ -78,13 +93,13 @@
     <div>
       <div class="eyebrow">LITI · Ba mẹ và con cùng khôn lớn</div>
       <h1>Bớt quát con, mà con vẫn chịu nghe</h1>
+      <p class="first-swap"><s>"Không được chạy!"</s> <b>"Mình đi chậm thôi con."</b></p>
       <p class="lede">Ebook <b>Ngôn ngữ tích cực với con</b> giúp ba mẹ đổi cách nói hằng ngày: lắng nghe con, gọi tên cảm xúc, đặt giới hạn mà không cần la mắng.</p>
-      <div class="chips"><span>Lắng nghe</span><span>Cảm xúc</span><span>Hành vi</span><span>Tự tin</span></div>
-      <div class="cta-row">
-        <a class="btn solid" href="#chon-goi" data-ev="nntc_hero_buy">Đặt mua · 79k</a>
-        <a class="btn ghost" href="doc-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="nntc_sample">Đọc thử miễn phí</a>
-      </div>
       <p class="price-line"><b>79.000đ</b> · Mua một lần · File PDF · Cho ba mẹ có con từ 0 đến 17 tuổi</p>
+      <div class="cta-row">
+        <a class="btn solid" href="doc-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="nntc_sample" data-pos="hero">Đọc thử miễn phí</a>
+        <a class="btn ghost" href="#chon-goi" data-ev="nntc_hero_buy">Đặt mua · 79k</a>
+      </div>
     </div>
     <div class="bookcover" aria-hidden="true">
       <div><div class="t">Ngôn ngữ tích cực với con</div><div class="s">Sổ tay thực hành cho ba mẹ</div></div>
@@ -148,12 +163,12 @@
       <p>Ba mẹ bấm vào một trang để mở, rồi vuốt ngang để đọc tiếp.</p>
     </div>
     <div class="pages">
-      <a href="doc-thu.pdf" data-deck="sach" data-page="1" data-ev="nntc_page_01" aria-haspopup="dialog"><figure><img src="doc-thu/nho-01.webp" alt="Bìa ebook Ngôn ngữ tích cực với con" loading="lazy" width="596" height="843"><figcaption>Bìa sách</figcaption></figure></a>
-      <a href="doc-thu.pdf" data-deck="sach" data-page="6" data-ev="nntc_page_06" aria-haspopup="dialog"><figure><img src="doc-thu/nho-06.webp" alt="Trang đầu chương 1: nguyên lý cơ bản của ngôn ngữ tích cực" loading="lazy" width="596" height="843"><figcaption>Chương 1 · Nguyên lý cơ bản</figcaption></figure></a>
-      <a href="doc-thu.pdf" data-deck="sach" data-page="8" data-ev="nntc_page_08" aria-haspopup="dialog"><figure><img src="doc-thu/nho-08.webp" alt="Trang đầu chương 2: cách lắng nghe con một cách có ý thức" loading="lazy" width="596" height="843"><figcaption>Chương 2 · Lắng nghe con</figcaption></figure></a>
-      <a href="doc-thu.pdf" data-deck="sach" data-page="13" data-ev="nntc_page_24" aria-haspopup="dialog"><figure><img src="doc-thu/nho-24.webp" alt="Trang bảng đổi câu, nửa dưới làm mờ" loading="lazy" width="596" height="843"><figcaption>Chương 7 · Bảng đổi câu</figcaption></figure></a>
+      <a href="doc-thu.pdf" data-deck="sach" data-page="1" data-ev="nntc_page_01" data-pos="gallery" aria-haspopup="dialog"><figure><img src="doc-thu/nho-01.webp" alt="Bìa ebook Ngôn ngữ tích cực với con" loading="lazy" width="596" height="843"><figcaption>Bìa sách</figcaption></figure></a>
+      <a href="doc-thu.pdf" data-deck="sach" data-page="6" data-ev="nntc_page_06" data-pos="gallery" aria-haspopup="dialog"><figure><img src="doc-thu/nho-06.webp" alt="Trang đầu chương 1: nguyên lý cơ bản của ngôn ngữ tích cực" loading="lazy" width="596" height="843"><figcaption>Chương 1 · Nguyên lý cơ bản</figcaption></figure></a>
+      <a href="doc-thu.pdf" data-deck="sach" data-page="8" data-ev="nntc_page_08" data-pos="gallery" aria-haspopup="dialog"><figure><img src="doc-thu/nho-08.webp" alt="Trang đầu chương 2: cách lắng nghe con một cách có ý thức" loading="lazy" width="596" height="843"><figcaption>Chương 2 · Lắng nghe con</figcaption></figure></a>
+      <a href="doc-thu.pdf" data-deck="sach" data-page="13" data-ev="nntc_page_24" data-pos="gallery" aria-haspopup="dialog"><figure><img src="doc-thu/nho-24.webp" alt="Trang bảng đổi câu, nửa dưới làm mờ" loading="lazy" width="596" height="843"><figcaption>Chương 7 · Bảng đổi câu</figcaption></figure></a>
     </div>
-    <div class="center"><a class="btn ghost" href="doc-thu.pdf" data-deck="sach" data-ev="nntc_gallery_sample" aria-haspopup="dialog">Mở bản đọc thử</a></div>
+    <div class="center"><a class="btn ghost" href="doc-thu.pdf" data-deck="sach" data-ev="nntc_gallery_sample" data-pos="gallery" aria-haspopup="dialog">Mở bản đọc thử</a></div>
   </div>
 </section>
 
@@ -308,14 +323,14 @@
 </footer>
 
 <nav class="sticky" id="sticky" aria-label="Đặt mua nhanh">
-  <a class="btn ghost" href="doc-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="sticky_sample">Đọc thử</a>
-  <a class="btn solid" href="#chon-goi" data-ev="sticky_buy">Đặt mua · 79k</a>
+  <a class="btn solid" href="doc-thu.pdf" data-deck="sach" aria-haspopup="dialog" data-ev="sticky_sample" data-pos="sticky">Đọc thử</a>
+  <a class="btn ghost" href="#chon-goi" data-ev="sticky_buy">Đặt mua · 79k</a>
 </nav>
 
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script src="../so-tay-an-dam/qrcode.js" defer></script>
-<script src="../so-tay-an-dam/checkout.js?v=4" defer></script>
+<script src="../so-tay-an-dam/checkout.js?v=5" defer></script>
 <script>
 window.LITI_DOC_THU={pdf:'doc-thu.pdf',decks:{sach:{title:'Ngôn ngữ tích cực với con',pages:[
     {src:'doc-thu/trang-01.webp',cap:'Bìa sách',alt:'Bìa sách, trang 1 trong sách'},
@@ -333,6 +348,6 @@ window.LITI_DOC_THU={pdf:'doc-thu.pdf',decks:{sach:{title:'Ngôn ngữ tích c�
     {src:'doc-thu/trang-24.webp',cap:'Chương 7 · Bảng đổi câu tiêu cực sang câu xây dựng · trang 24 trong sách. Phần còn lại có trong bản đầy đủ.',alt:'Chương 7 · Bảng đổi câu tiêu cực sang câu xây dựng, trang 24 trong sách'}
 ]}}};
 </script>
-<script src="../so-tay-an-dam/doc-thu.js?v=3" defer></script>
+<script src="../so-tay-an-dam/doc-thu.js?v=4" defer></script>
 </body>
 </html>
